@@ -385,7 +385,7 @@ export function HeroSection() {
               alt="Dr. Asutosh Rout – T.B. Chest & Asthma Specialist"
               width={440}
               height={580}
-              className="relative w-full h-auto object-contain object-bottom drop-shadow-2xl"
+              className="relative w-full h-auto object-contain object-bottom drop-shadow-2xl dark:brightness-90 dark:contrast-105 lg:dark:brightness-100 lg:dark:contrast-100 transition-all duration-300"
               priority
               sizes="(max-width: 640px) 90vw, (max-width: 1024px) 460px, 560px"
             />

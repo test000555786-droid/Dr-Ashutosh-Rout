@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Wind, Shield, Activity, Zap, Layers, AlertCircle } from "lucide-react";
@@ -32,6 +33,8 @@ const accentMap: Record<string, string> = {
 };
 
 export function ServicesOverview() {
+  const [activeCard, setActiveCard] = useState<string | null>(null);
+
   return (
     <section className="py-24 lg:py-32 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
       <div className="max-w-[1240px] mx-auto px-6">
@@ -70,13 +73,14 @@ export function ServicesOverview() {
                     - lift + shadow via hover:* utilities
                 */}
                 <div
-                  className="group relative rounded-[24px] overflow-hidden
+                  onClick={() => setActiveCard(activeCard === service.id ? null : service.id)}
+                  className={`group relative rounded-[24px] overflow-hidden [-webkit-tap-highlight-color:transparent]
                     border border-white/[0.06] dark:border-white/10
                     shadow-[0_4px_20px_rgba(0,0,0,0.10)]
-                    hover:shadow-[0_20px_56px_rgba(0,0,0,0.22)]
-                    hover:-translate-y-1.5
+                    hover:shadow-[0_20px_56px_rgba(0,0,0,0.22)] group-[.active]:shadow-[0_20px_56px_rgba(0,0,0,0.22)]
+                    hover:-translate-y-1.5 group-[.active]:-translate-y-1.5
                     transition-all duration-500 ease-out
-                    cursor-pointer"
+                    cursor-pointer ${activeCard === service.id ? 'active' : ''}`}
                   style={{ aspectRatio: "4/3" }}
                 >
                   {/* Removed full-card link to prevent whole card hover clickability */}
@@ -86,7 +90,7 @@ export function ServicesOverview() {
                     src={img}
                     alt={service.title}
                     fill
-                    className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.08]"
+                    className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.08] group-[.active]:scale-[1.08]"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     loading="lazy"
                   />
@@ -95,7 +99,7 @@ export function ServicesOverview() {
                   {/* Base: strong bottom, fades to transparent at top */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
                   {/* Hover layer: adds richness without flattening image */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-[.active]:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                   {/* ── Icon badge — top right ── */}
                   <div
@@ -105,7 +109,7 @@ export function ServicesOverview() {
                       flex items-center justify-center
                       ${accent}/90 backdrop-blur-md
                       shadow-[0_2px_10px_rgba(0,0,0,0.30)]
-                      group-hover:scale-[1.12]
+                      group-hover:scale-[1.12] group-[.active]:scale-[1.12]
                       transition-transform duration-300 ease-out
                     `}
                   >
@@ -121,7 +125,7 @@ export function ServicesOverview() {
                     </h3>
 
                     {/* Description — expands on hover via max-h animation */}
-                    <div className="overflow-hidden max-h-0 group-hover:max-h-[72px] transition-all duration-500 ease-out hidden sm:block">
+                    <div className="overflow-hidden max-h-0 group-hover:max-h-[72px] group-[.active]:max-h-[72px] transition-all duration-500 ease-out">
                       <p className="text-white/65 text-[12.5px] font-light leading-relaxed line-clamp-2 mt-2 max-w-[92%]">
                         {service.desc}
                       </p>
@@ -131,12 +135,12 @@ export function ServicesOverview() {
                     <Link
                       href="/contact"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 mt-3 group-hover:gap-2.5 transition-all duration-300 pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure rounded-md pr-2"
+                      className="inline-flex items-center gap-1.5 mt-3 group-hover:gap-2.5 group-[.active]:gap-2.5 transition-all duration-300 pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure rounded-md pr-2"
                     >
-                      <span className="text-[12px] font-semibold text-white/55 group-hover:text-white transition-colors duration-300">
+                      <span className="text-[12px] font-semibold text-white/55 group-hover:text-white group-[.active]:text-white transition-colors duration-300">
                         Book Appointment
                       </span>
-                      <ArrowRight className="w-3.5 h-3.5 text-white/55 group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
+                      <ArrowRight className="w-3.5 h-3.5 text-white/55 group-hover:text-white group-[.active]:text-white group-hover:translate-x-1 group-[.active]:translate-x-1 transition-all duration-300" />
                     </Link>
                   </div>
                 </div>

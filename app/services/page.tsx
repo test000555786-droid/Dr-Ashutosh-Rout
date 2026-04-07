@@ -71,13 +71,14 @@ export default function ServicesPage() {
                   */}
                   <div
                     id={service.id}
+                    tabIndex={0}
                     className="
-                      group relative
+                      group relative focus:outline-none [-webkit-tap-highlight-color:transparent]
                       rounded-[26px] overflow-hidden
                       border border-white/[0.06]
                       shadow-[0_4px_24px_rgba(0,0,0,0.10)]
-                      hover:shadow-[0_24px_64px_rgba(0,0,0,0.24)]
-                      hover:-translate-y-2
+                      hover:shadow-[0_24px_64px_rgba(0,0,0,0.24)] focus:shadow-[0_24px_64px_rgba(0,0,0,0.24)] focus-within:shadow-[0_24px_64px_rgba(0,0,0,0.24)]
+                      hover:-translate-y-2 focus:-translate-y-2 focus-within:-translate-y-2
                       transition-all duration-500 ease-out
                       cursor-pointer scroll-mt-24
                     "
@@ -94,7 +95,7 @@ export default function ServicesPage() {
                         object-cover object-center
                         transition-transform duration-700
                         ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                        group-hover:scale-[1.08]
+                        group-hover:scale-[1.08] group-focus:scale-[1.08] group-focus-within:scale-[1.08]
                       "
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       loading="lazy"
@@ -103,7 +104,7 @@ export default function ServicesPage() {
                     {/* Permanent overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/30 to-black/05 pointer-events-none" />
                     {/* Hover deepener */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus:opacity-100 group-focus-within:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                     {/* ── Specialization pill — top-left ── */}
                     <div className="absolute top-4 left-4 z-20 pointer-events-none">
@@ -119,7 +120,7 @@ export default function ServicesPage() {
                       flex items-center justify-center
                       ${acc} backdrop-blur-md
                       shadow-[0_2px_12px_rgba(0,0,0,0.3)]
-                      group-hover:scale-110
+                      group-hover:scale-110 group-focus:scale-110 group-focus-within:scale-110
                       transition-transform duration-300
                       pointer-events-none
                     `}>
@@ -135,7 +136,7 @@ export default function ServicesPage() {
                       </h2>
 
                       {/* Description + bullets — expand on hover via max-h */}
-                      <div className="overflow-hidden max-h-0 group-hover:max-h-[260px] transition-[max-height] duration-500 ease-out">
+                      <div className="overflow-hidden max-h-0 group-hover:max-h-[260px] group-focus:max-h-[260px] group-focus-within:max-h-[260px] transition-[max-height] duration-500 ease-out">
                         <p className="text-white/60 text-[13px] font-light leading-relaxed mt-2.5 mb-3 max-w-[95%]">
                           {service.desc}
                         </p>
@@ -152,9 +153,9 @@ export default function ServicesPage() {
                       </div>
 
                       {/* CTA — always visible, brightens on hover */}
-                      <Link href="/contact" className="inline-flex items-center gap-1.5 group-hover:gap-2.5 mt-3 transition-all duration-300 pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure rounded-md pr-2">
-                        <Phone className="w-3 h-3 text-white/45 group-hover:text-white transition-colors duration-300" />
-                        <span className="text-[11.5px] font-semibold text-white/45 group-hover:text-white transition-colors duration-300">
+                      <Link href="/contact" className="inline-flex items-center gap-1.5 group-hover:gap-2.5 group-focus:gap-2.5 group-focus-within:gap-2.5 mt-3 transition-all duration-300 pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure rounded-md pr-2">
+                        <Phone className="w-3 h-3 text-white/45 group-hover:text-white group-focus:text-white group-focus-within:text-white transition-colors duration-300" />
+                        <span className="text-[11.5px] font-semibold text-white/45 group-hover:text-white group-focus:text-white group-focus-within:text-white transition-colors duration-300">
                           Book Appointment
                         </span>
                       </Link>
