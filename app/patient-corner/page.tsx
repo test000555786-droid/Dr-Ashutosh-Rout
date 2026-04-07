@@ -1,0 +1,142 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ChevronRight, FileText, Phone, MapPin, Clock, AlertCircle, Heart } from "lucide-react";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Reveal, StaggerParent, StaggerChild } from "@/components/animations/Reveal";
+import { CTABanner } from "@/components/sections/home/CTABanner";
+import { faqs, doctor, services } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Patient Corner",
+  description:
+    "FAQs, patient guidelines, and useful information for patients of Dr. Asutosh Rout at Sai Shree Health Care, Cuttack.",
+};
+
+const guidelines = [
+  { icon: FileText, title: "Carry Previous Records", desc: "Bring all previous reports, X-rays, prescriptions, and investigation results to your first consultation. This significantly aids diagnosis." },
+  { icon: AlertCircle, title: "List Your Symptoms", desc: "Note down when symptoms started, their frequency, what makes them better or worse, and any associated factors before your visit." },
+  { icon: Heart, title: "Share Full History", desc: "Inform Dr. Rout about all current medications, allergies, existing medical conditions, and any family history of respiratory disease." },
+  { icon: Clock, title: "Arrive on Time", desc: "Please arrive 10 minutes before your appointment. For new patients, allocate extra time for registration and initial documentation." },
+];
+
+export default function PatientCornerPage() {
+  return (
+    <>
+      <PageHeader
+        label="Patient Corner"
+        title={<>Everything You <em className="font-normal italic">Need to Know</em></>}
+        subtitle="Practical guidance, FAQs, and resources to help you prepare for your visit and manage your respiratory health."
+      />
+
+      {/* Quick info */}
+      <section className="py-16 bg-[#FAFAF7]">
+        <div className="max-w-[1240px] mx-auto px-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+            {[
+              { icon: Phone, label: "Phone", value: doctor.phoneDisplay, link: `tel:${doctor.phone}`, cta: "Call Now" },
+              { icon: MapPin, label: "Address", value: doctor.address, link: "#", cta: "Get Directions" },
+              { icon: Clock, label: "Clinic Hours", value: "Mon – Sat: 9:00 AM – 7:00 PM", link: "#", cta: "Book Slot" },
+              { icon: FileText, label: "Clinic", value: doctor.clinicName, link: "/contact", cta: "Contact Us" },
+            ].map((item, i) => (
+              <Reveal key={i} delay={i * 0.05}>
+                <div className="bg-white rounded-2xl border border-slate-200/70 p-6">
+                  <div className="w-10 h-10 rounded-xl bg-azure/10 flex items-center justify-center mb-4">
+                    <item.icon className="w-5 h-5 text-azure" />
+                  </div>
+                  <div className="text-[11px] text-slate-400 uppercase tracking-wider mb-1">{item.label}</div>
+                  <div className="text-[13.5px] font-medium text-ink mb-3 leading-snug">{item.value}</div>
+                  <a href={item.link} className="text-[12px] text-azure font-medium hover:underline flex items-center gap-1">
+                    {item.cta} <ChevronRight className="w-3 h-3" />
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* Before your visit */}
+          <Reveal>
+            <h2 className="font-display text-[clamp(24px,3vw,36px)] font-semibold text-ink mb-8">
+              Before Your Visit
+            </h2>
+          </Reveal>
+          <StaggerParent className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
+            {guidelines.map((g, i) => (
+              <StaggerChild key={i}>
+                <div className="bg-white rounded-2xl border border-slate-200/70 p-6 h-full">
+                  <div className="w-11 h-11 rounded-2xl bg-teal-50 flex items-center justify-center mb-5">
+                    <g.icon className="w-5 h-5 text-teal" />
+                  </div>
+                  <h3 className="text-[14.5px] font-semibold text-ink mb-2">{g.title}</h3>
+                  <p className="text-[13px] text-slate-500 font-light leading-relaxed">{g.desc}</p>
+                </div>
+              </StaggerChild>
+            ))}
+          </StaggerParent>
+
+          {/* FAQs */}
+          <Reveal>
+            <div className="mb-10">
+              <h2 className="font-display text-[clamp(24px,3vw,36px)] font-semibold text-ink mb-3">
+                Frequently Asked Questions
+              </h2>
+              <p className="text-slate-500 text-[15px] font-light">
+                Common questions from patients — answered clearly.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="space-y-4 mb-20">
+            {faqs.map((faq, i) => (
+              <Reveal key={i} delay={i * 0.05}>
+                <div className="bg-white rounded-2xl border border-slate-200/70 p-6 hover:shadow-card-sm transition-all">
+                  <h3 className="font-semibold text-ink text-[15px] mb-3 flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-lg bg-azure flex items-center justify-center text-white text-[11px] font-bold shrink-0 mt-0.5">
+                      Q
+                    </span>
+                    {faq.q}
+                  </h3>
+                  <div className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-lg bg-teal/10 flex items-center justify-center text-teal text-[11px] font-bold shrink-0 mt-0.5">
+                      A
+                    </span>
+                    <p className="text-slate-600 text-[14px] font-light leading-relaxed">{faq.a}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* Conditions quick reference */}
+          <Reveal>
+            <div className="mb-8">
+              <h2 className="font-display text-[clamp(24px,3vw,36px)] font-semibold text-ink mb-3">
+                Conditions We Treat
+              </h2>
+              <p className="text-slate-500 text-[15px] font-light max-w-[480px]">
+                Quick links to learn about the specific conditions treated by Dr. Rout.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {services.map((s, i) => (
+              <Reveal key={s.id} delay={i * 0.04}>
+                <Link
+                  href={`/services#${s.id}`}
+                  className="group flex items-center justify-between p-5 bg-white rounded-2xl border border-slate-200/70 hover:border-azure/20 hover:shadow-card-sm transition-all"
+                >
+                  <span className="text-[14.5px] font-medium text-ink group-hover:text-azure transition-colors">
+                    {s.title}
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-azure transition-colors" />
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CTABanner />
+    </>
+  );
+}
