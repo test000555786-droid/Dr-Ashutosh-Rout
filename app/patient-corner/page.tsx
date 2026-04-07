@@ -26,6 +26,7 @@ export default function PatientCornerPage() {
         label="Patient Corner"
         title={<>Everything You <em className="font-normal italic">Need to Know</em></>}
         subtitle="Practical guidance, FAQs, and resources to help you prepare for your visit and manage your respiratory health."
+        bgImage="/images/hero-patient.png"
       />
 
       {/* Quick info */}

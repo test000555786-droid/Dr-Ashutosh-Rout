@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { Wind, Shield, Activity, Zap, Layers, AlertCircle, CheckCircle2, Phone } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal, StaggerParent, StaggerChild } from "@/components/animations/Reveal";
@@ -12,24 +12,30 @@ export const metadata: Metadata = {
     "Comprehensive pulmonary care by Dr. Asutosh Rout — specialising in Tuberculosis, Asthma, COPD, Pneumonia, Bronchiectasis and Asphyxia management.",
 };
 
+/* ── Icon map ── */
 const iconMap: Record<string, React.ElementType> = {
   shield: Shield, wind: Wind, activity: Activity,
   zap: Zap, layers: Layers, "alert-circle": AlertCircle,
 };
 
-const colorConfig: Record<string, { bg: string; icon: string; badge: string; border: string }> = {
-  blue: {
-    bg: "bg-azure/6",
-    icon: "text-azure",
-    badge: "bg-azure/8 text-azure border-azure/15",
-    border: "border-azure/20",
-  },
-  teal: {
-    bg: "bg-teal-50",
-    icon: "text-teal",
-    badge: "bg-teal-50 text-teal border-teal-100",
-    border: "border-teal-200",
-  },
+/* ── Image map ── */
+const imageMap: Record<string, string> = {
+  tuberculosis:   "/images/service-tuberculosis.png",
+  asthma:         "/images/service-asthma.png",
+  copd:           "/images/service-copd.png",
+  pneumonia:      "/images/service-pneumonia.png",
+  bronchiectasis: "/images/service-bronchiectasis.png",
+  asphyxia:       "/images/service-asphyxia.png",
+};
+
+/* ── Accent/check colours ── */
+const accentMap: Record<string, string> = {
+  blue: "bg-azure",
+  teal: "bg-teal",
+};
+const checkMap: Record<string, string> = {
+  blue: "text-azure-200",
+  teal: "text-teal-300",
 };
 
 export default function ServicesPage() {
@@ -39,71 +45,133 @@ export default function ServicesPage() {
         label="Our Services"
         title={<>Comprehensive <em className="font-normal italic">Pulmonary Care</em></>}
         subtitle="Expert diagnosis and treatment for the full range of chest and respiratory conditions — from common to complex."
+        bgImage="/images/hero-services.png"
       />
 
-      {/* Services grid */}
+      {/* ── SERVICES GRID ── */}
       <section className="py-24 bg-[#FAFAF7]">
         <div className="max-w-[1240px] mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-7">
+
+          {/* 3-col desktop / 2-col tablet / 1-col mobile */}
+          <StaggerParent className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
             {services.map((service) => {
-              const Icon = iconMap[service.icon] || Shield;
-              const colors = colorConfig[service.color];
+              const Icon   = iconMap[service.icon] || Shield;
+              const img    = imageMap[service.id]  || "/images/doctor-clinic.webp";
+              const acc    = accentMap[service.color] ?? "bg-azure";
+              const chkClr = checkMap[service.color]  ?? "text-azure-200";
+
               return (
-                <Reveal key={service.id} delay={0.05}>
+                <StaggerChild key={service.id}>
+                  {/*
+                    Wrapper div:
+                      - `group` drives ALL child hover states
+                      - overflow-hidden clips the zooming image
+                      - lift + shadow grow on hover via Tailwind variants
+                  */}
                   <div
                     id={service.id}
-                    className={`bg-white rounded-[28px] border border-slate-200/70 hover:${colors.border} hover:shadow-card p-8 lg:p-10 transition-all duration-300 scroll-mt-24`}
+                    className="
+                      group relative
+                      rounded-[26px] overflow-hidden
+                      border border-white/[0.06]
+                      shadow-[0_4px_24px_rgba(0,0,0,0.10)]
+                      hover:shadow-[0_24px_64px_rgba(0,0,0,0.24)]
+                      hover:-translate-y-2
+                      transition-all duration-500 ease-out
+                      cursor-pointer scroll-mt-24
+                    "
+                    style={{ aspectRatio: "3/4" }}
                   >
-                    <div className="flex items-start gap-5 mb-7">
-                      <div className={`w-14 h-14 rounded-2xl ${colors.bg} flex items-center justify-center shrink-0`}>
-                        <Icon className={`w-7 h-7 ${colors.icon}`} />
+                    {/* Invisible full-card phone link on z-30 */}
+                    <a
+                      href={`tel:${doctor.phone}`}
+                      className="absolute inset-0 z-30 rounded-[26px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure focus-visible:ring-offset-2"
+                      aria-label={`Book a consultation for ${service.title}`}
+                    />
+
+                    {/* ── Background image ── */}
+                    <Image
+                      src={img}
+                      alt={service.title}
+                      fill
+                      className="
+                        object-cover object-center
+                        transition-transform duration-700
+                        ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
+                        group-hover:scale-[1.08]
+                      "
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      loading="lazy"
+                    />
+
+                    {/* Permanent overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/30 to-black/05 pointer-events-none" />
+                    {/* Hover deepener */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+                    {/* ── Specialization pill — top-left ── */}
+                    <div className="absolute top-4 left-4 z-20 pointer-events-none">
+                      <span className="text-[9px] font-semibold uppercase tracking-widest text-white/60 bg-white/[0.12] backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/[0.15]">
+                        Specialization
+                      </span>
+                    </div>
+
+                    {/* ── Icon badge — top-right ── */}
+                    <div className={`
+                      absolute top-4 right-4 z-20
+                      w-9 h-9 rounded-xl
+                      flex items-center justify-center
+                      ${acc} backdrop-blur-md
+                      shadow-[0_2px_12px_rgba(0,0,0,0.3)]
+                      group-hover:scale-110
+                      transition-transform duration-300
+                      pointer-events-none
+                    `}>
+                      <Icon className="w-4 h-4 text-white" />
+                    </div>
+
+                    {/* ── Bottom text block ── */}
+                    <div className="absolute bottom-0 left-0 right-0 z-20 p-5 sm:p-6 pointer-events-none">
+
+                      {/* Title — always visible */}
+                      <h2 className="font-display text-[21px] sm:text-[22px] font-bold text-white leading-snug drop-shadow-sm">
+                        {service.title}
+                      </h2>
+
+                      {/* Description + bullets — expand on hover via max-h */}
+                      <div className="overflow-hidden max-h-0 group-hover:max-h-[260px] transition-[max-height] duration-500 ease-out">
+                        <p className="text-white/60 text-[13px] font-light leading-relaxed mt-2.5 mb-3 max-w-[95%]">
+                          {service.desc}
+                        </p>
+                        <ul className="space-y-1.5 mb-4">
+                          {service.details.slice(0, 3).map((detail, i) => (
+                            <li key={i} className="flex items-start gap-2">
+                              <CheckCircle2 className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${chkClr}`} />
+                              <span className="text-[12px] text-white/60 font-light leading-snug">
+                                {detail}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <div>
-                        <span className={`inline-block text-[10.5px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full border mb-2 ${colors.badge}`}>
-                          Specialization
+
+                      {/* CTA — always visible, brightens on hover */}
+                      <div className="flex items-center gap-1.5 group-hover:gap-2.5 mt-3 transition-all duration-300">
+                        <Phone className="w-3 h-3 text-white/45 group-hover:text-white transition-colors duration-300" />
+                        <span className="text-[11.5px] font-semibold text-white/45 group-hover:text-white transition-colors duration-300">
+                          Book Consultation
                         </span>
-                        <h2 className="font-display text-[24px] font-semibold text-ink leading-tight">
-                          {service.title}
-                        </h2>
                       </div>
-                    </div>
-
-                    <p className="text-slate-600 text-[15px] font-light leading-relaxed mb-7">
-                      {service.desc}
-                    </p>
-
-                    <div className="border-t border-slate-100 pt-6">
-                      <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-4">
-                        What We Offer
-                      </h3>
-                      <ul className="grid sm:grid-cols-2 gap-2.5">
-                        {service.details.map((detail, i) => (
-                          <li key={i} className="flex items-center gap-2.5">
-                            <CheckCircle2 className={`w-4 h-4 shrink-0 ${colors.icon}`} />
-                            <span className="text-[13.5px] text-slate-600 font-light">{detail}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mt-7 pt-6 border-t border-slate-100">
-                      <a
-                        href={`tel:${doctor.phone}`}
-                        className="inline-flex items-center gap-2 text-[13px] font-medium text-azure hover:gap-3 transition-all"
-                      >
-                        <Phone className="w-3.5 h-3.5" />
-                        Book a Consultation for {service.shortTitle}
-                      </a>
                     </div>
                   </div>
-                </Reveal>
+                </StaggerChild>
               );
             })}
-          </div>
+          </StaggerParent>
         </div>
       </section>
 
-      {/* Process section */}
+      {/* ── HOW A CONSULTATION WORKS ── */}
       <section className="py-20 bg-slate-50">
         <div className="max-w-[1240px] mx-auto px-6">
           <Reveal>

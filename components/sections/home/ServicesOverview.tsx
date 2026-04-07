@@ -1,32 +1,42 @@
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Wind, Shield, Activity, Zap, Layers, AlertCircle } from "lucide-react";
 import { Reveal, StaggerParent, StaggerChild } from "@/components/animations/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { services } from "@/data/site";
 
+/* ── Map service id → image path ── */
+const imageMap: Record<string, string> = {
+  tuberculosis:   "/images/service-tuberculosis.png",
+  asthma:         "/images/service-asthma.png",
+  copd:           "/images/service-copd.png",
+  pneumonia:      "/images/service-pneumonia.png",
+  bronchiectasis: "/images/service-bronchiectasis.png",
+  asphyxia:       "/images/service-asphyxia.png",
+};
+
 const iconMap: Record<string, React.ElementType> = {
-  shield: Shield,
-  wind: Wind,
-  activity: Activity,
-  zap: Zap,
-  layers: Layers,
+  shield:         Shield,
+  wind:           Wind,
+  activity:       Activity,
+  zap:            Zap,
+  layers:         Layers,
   "alert-circle": AlertCircle,
 };
 
-const colorMap: Record<string, string> = {
-  blue: "bg-azure/8 text-azure border-azure/15",
-  teal: "bg-teal-50 text-teal border-teal-100",
-};
-
-const iconBgMap: Record<string, string> = {
-  blue: "bg-azure/10",
-  teal: "bg-teal-100",
+const accentMap: Record<string, string> = {
+  blue: "bg-azure",
+  teal: "bg-teal",
 };
 
 export function ServicesOverview() {
   return (
     <section className="py-24 lg:py-32 bg-slate-50">
       <div className="max-w-[1240px] mx-auto px-6">
+
+        {/* ── Section header ── */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
           <Reveal>
             <SectionLabel>Services</SectionLabel>
@@ -44,40 +54,99 @@ export function ServicesOverview() {
           </Reveal>
         </div>
 
+        {/* ── Card grid ── */}
         <StaggerParent className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service) => {
-            const Icon = iconMap[service.icon] || Shield;
+            const Icon   = iconMap[service.icon] || Shield;
+            const img    = imageMap[service.id]  || "/images/doctor-clinic.webp";
+            const accent = accentMap[service.color] ?? "bg-azure";
+
             return (
               <StaggerChild key={service.id}>
-                <Link
-                  href={`/services#${service.id}`}
-                  className="group block bg-white rounded-[24px] p-7 border border-slate-200/70 hover:border-azure/20 hover:shadow-card transition-all duration-300 hover:-translate-y-1.5 card-hover"
+                {/*
+                  Wrapper div carries:
+                    - overflow-hidden (clips image zoom)
+                    - group (for all child hover states)
+                    - lift + shadow via hover:* utilities
+                */}
+                <div
+                  className="group relative rounded-[24px] overflow-hidden
+                    border border-white/[0.06]
+                    shadow-[0_4px_20px_rgba(0,0,0,0.10)]
+                    hover:shadow-[0_20px_56px_rgba(0,0,0,0.22)]
+                    hover:-translate-y-1.5
+                    transition-all duration-500 ease-out
+                    cursor-pointer"
+                  style={{ aspectRatio: "4/3" }}
                 >
+                  {/* Invisible full-card link on top of everything */}
+                  <Link
+                    href={`/services#${service.id}`}
+                    className="absolute inset-0 z-30 rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure focus-visible:ring-offset-2"
+                    aria-label={`Learn more about ${service.title}`}
+                  />
+
+                  {/* ── Background image ── */}
+                  <Image
+                    src={img}
+                    alt={service.title}
+                    fill
+                    className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.08]"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    loading="lazy"
+                  />
+
+                  {/* ── Overlay: permanent base + hover deepener ── */}
+                  {/* Base: strong bottom, fades to transparent at top */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
+                  {/* Hover layer: adds richness without flattening image */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+                  {/* ── Icon badge — top right ── */}
                   <div
-                    className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${iconBgMap[service.color]}`}
+                    className={`
+                      absolute top-4 right-4 z-20
+                      w-8 h-8 rounded-lg
+                      flex items-center justify-center
+                      ${accent}/90 backdrop-blur-md
+                      shadow-[0_2px_10px_rgba(0,0,0,0.30)]
+                      group-hover:scale-[1.12]
+                      transition-transform duration-300 ease-out
+                    `}
                   >
-                    <Icon
-                      className={`w-5.5 h-5.5 ${service.color === "blue" ? "text-azure" : "text-teal"}`}
-                    />
+                    <Icon className="w-3.5 h-3.5 text-white" />
                   </div>
 
-                  <h3 className="font-display text-[19px] font-semibold text-ink mb-3 group-hover:text-azure transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-slate-500 text-[13.5px] font-light leading-relaxed line-clamp-3 mb-5">
-                    {service.desc}
-                  </p>
+                  {/* ── Text block ── */}
+                  <div className="absolute bottom-0 left-0 right-0 z-20 p-5 sm:p-6 pointer-events-none">
 
-                  <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-azure group-hover:gap-2.5 transition-all">
-                    Learn more
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </Link>
+                    {/* Title — always visible, slightly larger + bolder */}
+                    <h3 className="font-display text-[20px] sm:text-[22px] font-bold text-white leading-snug drop-shadow-sm">
+                      {service.title}
+                    </h3>
+
+                    {/* Description — expands on hover via max-h animation */}
+                    <div className="overflow-hidden max-h-0 group-hover:max-h-[72px] transition-all duration-500 ease-out hidden sm:block">
+                      <p className="text-white/65 text-[12.5px] font-light leading-relaxed line-clamp-2 mt-2 max-w-[92%]">
+                        {service.desc}
+                      </p>
+                    </div>
+
+                    {/* CTA row — always visible, arrow nudges right on hover */}
+                    <div className="flex items-center gap-1.5 mt-3 group-hover:gap-2.5 transition-all duration-300">
+                      <span className="text-[12px] font-semibold text-white/55 group-hover:text-white transition-colors duration-300">
+                        Learn more
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-white/55 group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
+                    </div>
+                  </div>
+                </div>
               </StaggerChild>
             );
           })}
         </StaggerParent>
 
+        {/* ── View all CTA ── */}
         <Reveal delay={0.2}>
           <div className="text-center mt-12">
             <Link

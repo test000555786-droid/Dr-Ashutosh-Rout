@@ -48,6 +48,7 @@ export default function AboutPage() {
         label="About the Doctor"
         title={<>Meet <em className="font-normal italic">Dr. Asutosh Rout</em></>}
         subtitle="MBBS, MD (Pulmonary Medicine) · T.B. Chest & Asthma Specialist · Sai Shree Health Care, Cuttack"
+        bgImage="/images/hero-about.png"
       />
 
       {/* Biography */}
@@ -58,7 +59,7 @@ export default function AboutPage() {
               <div className="relative">
                 <div className="rounded-[32px] overflow-hidden aspect-[4/5]">
                   <Image
-                    src="/images/doctor-profile.webp"
+                    src="/images/DR-AR-about.png"
                     alt="Dr. Asutosh Rout"
                     fill
                     className="object-cover object-top"

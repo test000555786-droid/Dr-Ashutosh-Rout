@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Phone, MapPin, Clock, Mail, CheckCircle2, Send } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { doctor } from "@/data/site";
@@ -13,16 +12,60 @@ const conditions = [
   "Other / General Consultation",
 ];
 
-function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+/* ── WhatsApp number (country code + number, no + or spaces) ── */
+const WA_NUMBER = "917008512773";
 
+function ContactForm() {
+  /* ── Controlled field state ── */
+  const [firstName, setFirstName] = useState("");
+  const [lastName,  setLastName]  = useState("");
+  const [phone,     setPhone]     = useState("");
+  const [condition, setCondition] = useState("");
+  const [date,      setDate]      = useState("");
+  const [message,   setMessage]   = useState("");
+
+  const [error,     setError]     = useState("");
+  const [loading,   setLoading]   = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  /* ── Validation + WhatsApp redirect ── */
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
+
+    if (!firstName.trim()) { setError("Please enter your first name."); return; }
+    if (!phone.trim())      { setError("Please enter your phone number."); return; }
+
     setLoading(true);
-    setTimeout(() => { setLoading(false); setSubmitted(true); }, 1000);
+
+    /* Build structured WhatsApp message */
+    const fullName = [firstName.trim(), lastName.trim()].filter(Boolean).join(" ");
+    const text = [
+      "Hello, I would like to book an appointment.",
+      "",
+      `Name: ${fullName}`,
+      `Phone: ${phone.trim()}`,
+      condition ? `Condition: ${condition}` : "Condition: Not specified",
+      date      ? `Preferred Date: ${date}` : "Preferred Date: Flexible",
+      message.trim() ? `Message: ${message.trim()}` : null,
+      "",
+      "Please confirm my appointment at Sai Shree Health Care.",
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
+
+    const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
+    /* Open WhatsApp in new tab, then show success screen */
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+
+    setTimeout(() => {
+      setLoading(false);
+      setSubmitted(true);
+    }, 600);
   };
 
+  /* ── Success screen (identical to original) ── */
   if (submitted) {
     return (
       <motion.div
@@ -33,9 +76,11 @@ function ContactForm() {
         <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-5">
           <CheckCircle2 className="w-8 h-8 text-emerald-500" />
         </div>
-        <h3 className="font-display text-[24px] font-semibold text-ink mb-3">Request Received!</h3>
+        <h3 className="font-display text-[24px] font-semibold text-ink mb-3">
+          WhatsApp Opened!
+        </h3>
         <p className="text-slate-500 text-[15px] font-light leading-relaxed max-w-[300px] mb-6">
-          We will call you shortly to confirm your appointment at Sai Shree Health Care.
+          Your appointment request has been sent via WhatsApp. We will confirm your slot at Sai Shree Health Care shortly.
         </p>
         <a
           href={`tel:${doctor.phone}`}
@@ -47,56 +92,132 @@ function ContactForm() {
     );
   }
 
+  /* ── Form ── */
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+
+      {/* Inline validation error */}
+      {error && (
+        <motion.p
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-[13px] text-red-500 font-medium bg-red-50 border border-red-100 rounded-xl px-4 py-2.5"
+        >
+          {error}
+        </motion.p>
+      )}
+
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">First Name *</label>
-          <input type="text" required placeholder="Ramesh"
-            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink placeholder:text-slate-300 focus:outline-none focus:border-azure focus:bg-white transition-colors" />
+          <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">
+            First Name *
+          </label>
+          <input
+            type="text"
+            required
+            placeholder="Ramesh"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink placeholder:text-slate-300 focus:outline-none focus:border-azure focus:bg-white transition-colors"
+          />
         </div>
         <div>
-          <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">Last Name</label>
-          <input type="text" placeholder="Panda"
-            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink placeholder:text-slate-300 focus:outline-none focus:border-azure focus:bg-white transition-colors" />
+          <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">
+            Last Name
+          </label>
+          <input
+            type="text"
+            placeholder="Panda"
+            value={lastName}
+            onChange={(e) => setLastName(e.target.value)}
+            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink placeholder:text-slate-300 focus:outline-none focus:border-azure focus:bg-white transition-colors"
+          />
         </div>
       </div>
+
       <div>
-        <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">Phone Number *</label>
-        <input type="tel" required placeholder="+91 98765 43210"
-          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink placeholder:text-slate-300 focus:outline-none focus:border-azure focus:bg-white transition-colors" />
+        <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">
+          Phone Number *
+        </label>
+        <input
+          type="tel"
+          required
+          placeholder="+91 98765 43210"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink placeholder:text-slate-300 focus:outline-none focus:border-azure focus:bg-white transition-colors"
+        />
       </div>
+
       <div>
-        <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">Condition / Reason</label>
-        <select className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink focus:outline-none focus:border-azure focus:bg-white transition-colors">
+        <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">
+          Condition / Reason
+        </label>
+        <select
+          value={condition}
+          onChange={(e) => setCondition(e.target.value)}
+          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink focus:outline-none focus:border-azure focus:bg-white transition-colors"
+        >
           <option value="">Select a condition...</option>
-          {conditions.map(c => <option key={c} value={c}>{c}</option>)}
+          {conditions.map((c) => (
+            <option key={c} value={c}>{c}</option>
+          ))}
         </select>
       </div>
+
       <div>
-        <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">Preferred Date</label>
-        <input type="date"
-          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink focus:outline-none focus:border-azure focus:bg-white transition-colors" />
+        <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">
+          Preferred Date
+        </label>
+        <input
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink focus:outline-none focus:border-azure focus:bg-white transition-colors"
+        />
       </div>
+
       <div>
-        <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">Message (Optional)</label>
-        <textarea rows={3} placeholder="Brief description of your symptoms..."
-          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink placeholder:text-slate-300 focus:outline-none focus:border-azure focus:bg-white transition-colors resize-none" />
+        <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">
+          Message (Optional)
+        </label>
+        <textarea
+          rows={3}
+          placeholder="Brief description of your symptoms..."
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink placeholder:text-slate-300 focus:outline-none focus:border-azure focus:bg-white transition-colors resize-none"
+        />
       </div>
-      <button type="submit" disabled={loading}
-        className="w-full flex items-center justify-center gap-2.5 py-4 bg-azure text-white rounded-xl text-[15px] font-semibold hover:bg-azure-dark disabled:opacity-60 transition-all shadow-blue-sm hover:shadow-blue hover:-translate-y-0.5 disabled:translate-y-0">
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full flex items-center justify-center gap-2.5 py-4 bg-azure text-white rounded-xl text-[15px] font-semibold hover:bg-azure-dark disabled:opacity-60 transition-all shadow-blue-sm hover:shadow-blue hover:-translate-y-0.5 disabled:translate-y-0"
+      >
         {loading ? (
-          <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />Sending...</>
+          <>
+            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            Opening WhatsApp...
+          </>
         ) : (
-          <><Send className="w-4 h-4" />Request Appointment</>
+          <>
+            <Send className="w-4 h-4" />
+            Request via WhatsApp
+          </>
         )}
       </button>
+
       <p className="text-center text-[12px] text-slate-400 font-light">
-        Or call: <a href={`tel:${doctor.phone}`} className="text-azure font-medium">{doctor.phoneDisplay}</a>
+        Or call:{" "}
+        <a href={`tel:${doctor.phone}`} className="text-azure font-medium">
+          {doctor.phoneDisplay}
+        </a>
       </p>
     </form>
   );
 }
+
 
 export function ContactContent() {
   const infoItems = [
@@ -134,27 +255,35 @@ export function ContactContent() {
             </Reveal>
 
             <Reveal delay={0.15}>
-              <div className="relative rounded-[24px] overflow-hidden h-[260px] mb-6">
-                <Image src="/images/doctor-practice.webp" alt="Sai Shree Health Care" fill
-                  className="object-cover object-top" sizes="(max-width: 768px) 100vw, 600px" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/50 to-transparent" />
-                <div className="absolute bottom-5 left-5 text-white">
-                  <div className="text-[10px] uppercase tracking-wider text-white/60 mb-1">Our Clinic</div>
-                  <div className="font-display text-[18px] font-semibold">{doctor.clinicName}</div>
+              {/* ── Interactive Google Maps embed ── */}
+              <div className="relative rounded-[24px] overflow-hidden h-[280px] mb-6 shadow-[0_4px_24px_rgba(0,0,0,0.08)] border border-slate-200/60 group">
+                <iframe
+                  title="Sai Shree Health Care – Google Maps"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3741.6!2d85.8672!3d20.4625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a190912a7d5c1c7%3A0xc9ef8c3f6a8a1c2e!2sMangalabag%2C%20Cuttack%2C%20Odisha!5e0!3m2!1sen!2sin!4v1712500000000!5m2!1sen!2sin"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 w-full h-full"
+                />
+                {/* Branded label overlay — bottom-left, same as old image caption */}
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-ink/60 to-transparent px-5 py-4 pointer-events-none">
+                  <div className="text-[10px] uppercase tracking-wider text-white/60 mb-0.5">Our Clinic</div>
+                  <div className="font-display text-[16px] font-semibold text-white">{doctor.clinicName}</div>
                 </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.2}>
-              <div className="rounded-[20px] overflow-hidden border border-slate-200 h-[180px] bg-slate-50 flex items-center justify-center">
-                <div className="text-center">
-                  <MapPin className="w-7 h-7 text-azure mx-auto mb-2" />
-                  <p className="text-[13px] text-slate-500 font-light">Near Shreema Hospital, Ring Road<br />Mangalabag, Cuttack, Odisha</p>
-                  <a href="https://maps.google.com/?q=Mangalabag+Cuttack+Odisha" target="_blank" rel="noopener noreferrer"
-                    className="inline-block mt-2.5 text-[12px] text-azure font-medium hover:underline">
-                    Open in Google Maps →
-                  </a>
-                </div>
+                {/* "Open in Maps" pill — top-right, visible on hover */}
+                <a
+                  href="https://maps.google.com/?q=Sai+Shree+Health+Care+Mangalabag+Cuttack+Odisha"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute top-3 right-3 flex items-center gap-1.5 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1.5 text-[11px] font-semibold text-ink shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10"
+                  aria-label="Open clinic location in Google Maps"
+                >
+                  <MapPin className="w-3 h-3 text-azure" />
+                  Open in Maps
+                </a>
               </div>
             </Reveal>
           </div>

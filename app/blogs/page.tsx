@@ -26,6 +26,7 @@ export default function BlogsPage() {
         label="Health Insights"
         title={<>Latest <em className="font-normal italic">Articles & Tips</em></>}
         subtitle="Evidence-based health information on chest and respiratory conditions, from Dr. Asutosh Rout."
+        bgImage="/images/hero-blogs.png"
       />
 
       <section className="py-24 bg-[#FAFAF7]">

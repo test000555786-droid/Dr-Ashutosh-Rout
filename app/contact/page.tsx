@@ -16,6 +16,7 @@ export default function ContactPage() {
         label="Get in Touch"
         title={<>Visit <em className="font-normal italic">Sai Shree Health Care</em></>}
         subtitle="Book an appointment, ask a question, or find us on Ring Road, Mangalabag, Cuttack."
+        bgImage="/images/hero-contact.png"
       />
       <ContactContent />
       <CTABanner />
