@@ -22,6 +22,7 @@ function ContactForm() {
   const [phone,     setPhone]     = useState("");
   const [condition, setCondition] = useState("");
   const [date,      setDate]      = useState("");
+  const [time,      setTime]      = useState("");
   const [message,   setMessage]   = useState("");
 
   const [error,     setError]     = useState("");
@@ -47,6 +48,7 @@ function ContactForm() {
       `Phone: ${phone.trim()}`,
       condition ? `Condition: ${condition}` : "Condition: Not specified",
       date      ? `Preferred Date: ${date}` : "Preferred Date: Flexible",
+      time      ? `Preferred Time: ${time}` : "Preferred Time: Flexible",
       message.trim() ? `Message: ${message.trim()}` : null,
       "",
       "Please confirm my appointment at Sai Shree Health Care.",
@@ -76,10 +78,10 @@ function ContactForm() {
         <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-5">
           <CheckCircle2 className="w-8 h-8 text-emerald-500" />
         </div>
-        <h3 className="font-display text-[24px] font-semibold text-ink mb-3">
+        <h3 className="font-display text-[24px] font-semibold text-ink dark:text-slate-100 mb-3">
           WhatsApp Opened!
         </h3>
-        <p className="text-slate-500 text-[15px] font-light leading-relaxed max-w-[300px] mb-6">
+        <p className="text-slate-500 dark:text-slate-400 text-[15px] font-light leading-relaxed max-w-[300px] mb-6">
           Your appointment request has been sent via WhatsApp. We will confirm your slot at Sai Shree Health Care shortly.
         </p>
         <a
@@ -109,7 +111,7 @@ function ContactForm() {
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">
+          <label className="block text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider transition-colors duration-300">
             First Name *
           </label>
           <input
@@ -118,11 +120,11 @@ function ContactForm() {
             placeholder="Ramesh"
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
-            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink placeholder:text-slate-300 focus:outline-none focus:border-azure focus:bg-white transition-colors"
+            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-ink dark:text-slate-100 placeholder:text-slate-300 dark:placeholder:text-slate-500 focus:outline-none focus:border-azure focus:bg-white dark:focus:bg-slate-800 transition-colors"
           />
         </div>
         <div>
-          <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">
+          <label className="block text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider transition-colors duration-300">
             Last Name
           </label>
           <input
@@ -130,13 +132,13 @@ function ContactForm() {
             placeholder="Panda"
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
-            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink placeholder:text-slate-300 focus:outline-none focus:border-azure focus:bg-white transition-colors"
+            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-ink dark:text-slate-100 placeholder:text-slate-300 dark:placeholder:text-slate-500 focus:outline-none focus:border-azure focus:bg-white dark:focus:bg-slate-800 transition-colors"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">
+        <label className="block text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider transition-colors duration-300">
           Phone Number *
         </label>
         <input
@@ -145,18 +147,18 @@ function ContactForm() {
           placeholder="+91 98765 43210"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink placeholder:text-slate-300 focus:outline-none focus:border-azure focus:bg-white transition-colors"
+          className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-ink dark:text-slate-100 placeholder:text-slate-300 dark:placeholder:text-slate-500 focus:outline-none focus:border-azure focus:bg-white dark:focus:bg-slate-800 transition-colors"
         />
       </div>
 
       <div>
-        <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">
+        <label className="block text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider transition-colors duration-300">
           Condition / Reason
         </label>
         <select
           value={condition}
           onChange={(e) => setCondition(e.target.value)}
-          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink focus:outline-none focus:border-azure focus:bg-white transition-colors"
+          className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-ink dark:text-slate-100 focus:outline-none focus:border-azure focus:bg-white dark:focus:bg-slate-800 transition-colors"
         >
           <option value="">Select a condition...</option>
           {conditions.map((c) => (
@@ -165,20 +167,36 @@ function ContactForm() {
         </select>
       </div>
 
-      <div>
-        <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">
-          Preferred Date
-        </label>
-        <input
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink focus:outline-none focus:border-azure focus:bg-white transition-colors"
-        />
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider transition-colors duration-300">
+            Preferred Date
+          </label>
+          <input
+            type="date"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-ink dark:text-slate-100 focus:outline-none focus:border-azure focus:bg-white dark:focus:bg-slate-800 transition-colors"
+          />
+        </div>
+        <div>
+          <label className="block text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider transition-colors duration-300">
+            Preferred Time
+          </label>
+          <select
+            value={time}
+            onChange={(e) => setTime(e.target.value)}
+            className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-ink dark:text-slate-100 focus:outline-none focus:border-azure focus:bg-white dark:focus:bg-slate-800 transition-colors"
+          >
+            <option value="">Flexible</option>
+            <option value="Morning (9 AM – 2 PM)">Morning (9 AM – 2 PM)</option>
+            <option value="Evening (2 PM – 6 PM)">Evening (2 PM – 6 PM)</option>
+          </select>
+        </div>
       </div>
 
       <div>
-        <label className="block text-[11.5px] font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">
+        <label className="block text-[11.5px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider transition-colors duration-300">
           Message (Optional)
         </label>
         <textarea
@@ -186,7 +204,7 @@ function ContactForm() {
           placeholder="Brief description of your symptoms..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-ink placeholder:text-slate-300 focus:outline-none focus:border-azure focus:bg-white transition-colors resize-none"
+          className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-[14px] text-ink dark:text-slate-100 placeholder:text-slate-300 dark:placeholder:text-slate-500 focus:outline-none focus:border-azure focus:bg-white dark:focus:bg-slate-800 transition-colors resize-none"
         />
       </div>
 
@@ -208,7 +226,7 @@ function ContactForm() {
         )}
       </button>
 
-      <p className="text-center text-[12px] text-slate-400 font-light">
+      <p className="text-center text-[12px] text-slate-400 dark:text-slate-500 font-light transition-colors duration-300">
         Or call:{" "}
         <a href={`tel:${doctor.phone}`} className="text-azure font-medium">
           {doctor.phoneDisplay}
@@ -221,20 +239,20 @@ function ContactForm() {
 
 export function ContactContent() {
   const infoItems = [
-    { icon: MapPin, label: "Address", content: <span className="text-slate-600 text-[15px] font-light leading-relaxed">{doctor.clinicName}<br />{doctor.address}</span> },
-    { icon: Phone, label: "Phone", content: <a href={`tel:${doctor.phone}`} className="text-azure text-[15px] font-medium hover:underline">{doctor.phoneDisplay}</a> },
-    { icon: Clock, label: "Clinic Hours", content: <span className="text-slate-600 text-[15px] font-light">Mon – Sat: 9:00 AM – 7:00 PM<br />Sunday: By Appointment Only</span> },
-    { icon: Mail, label: "Email", content: <span className="text-slate-600 text-[15px] font-light">{doctor.email}</span> },
+    { icon: MapPin, label: "Address", content: <span className="text-slate-600 dark:text-slate-300 text-[15px] font-light leading-relaxed transition-colors duration-300">{doctor.clinicName}<br />{doctor.address}</span> },
+    { icon: Phone, label: "Phone", content: <a href={`tel:${doctor.phone}`} className="text-azure dark:text-azure-400 text-[15px] font-medium hover:underline transition-colors duration-300">{doctor.phoneDisplay}</a> },
+    { icon: Clock, label: "Clinic Hours", content: <span className="text-slate-600 dark:text-slate-300 text-[15px] font-light transition-colors duration-300">Mon – Sat: 9:00 AM – 7:00 PM<br />Sunday: By Appointment Only</span> },
+    { icon: Mail, label: "Email", content: <span className="text-slate-600 dark:text-slate-300 text-[15px] font-light transition-colors duration-300">{doctor.email}</span> },
   ];
 
   return (
-    <section className="py-24 bg-[#FAFAF7]">
+    <section className="py-24 bg-[#FAFAF7] dark:bg-slate-950 transition-colors duration-300">
       <div className="max-w-[1240px] mx-auto px-6">
         <div className="grid lg:grid-cols-[1fr_460px] gap-14 xl:gap-20">
           {/* Info side */}
           <div>
             <Reveal>
-              <h2 className="font-display text-[clamp(26px,3.5vw,38px)] font-semibold text-ink leading-[1.1] mb-8">
+              <h2 className="font-display text-[clamp(26px,3.5vw,38px)] font-semibold text-ink dark:text-slate-100 leading-[1.1] mb-8 transition-colors duration-300">
                 Clinic Information
               </h2>
             </Reveal>
@@ -242,11 +260,11 @@ export function ContactContent() {
               <div className="space-y-5 mb-10">
                 {infoItems.map((item, i) => (
                   <div key={i} className="flex gap-4">
-                    <div className="w-11 h-11 rounded-xl bg-azure/8 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-11 h-11 rounded-xl bg-azure/8 dark:bg-azure/10 flex items-center justify-center shrink-0 mt-0.5">
                       <item.icon className="w-5 h-5 text-azure" />
                     </div>
                     <div>
-                      <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">{item.label}</div>
+                      <div className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1 transition-colors duration-300">{item.label}</div>
                       {item.content}
                     </div>
                   </div>
@@ -256,7 +274,7 @@ export function ContactContent() {
 
             <Reveal delay={0.15}>
               {/* ── Interactive Google Maps embed ── */}
-              <div className="relative rounded-[24px] overflow-hidden h-[280px] mb-6 shadow-[0_4px_24px_rgba(0,0,0,0.08)] border border-slate-200/60 group">
+              <div className="relative rounded-[24px] overflow-hidden h-[280px] mb-6 shadow-[0_4px_24px_rgba(0,0,0,0.08)] border border-slate-200/60 dark:border-slate-800 group transition-colors duration-300">
                 <iframe
                   title="Sai Shree Health Care – Google Maps"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3741.6!2d85.8672!3d20.4625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a190912a7d5c1c7%3A0xc9ef8c3f6a8a1c2e!2sMangalabag%2C%20Cuttack%2C%20Odisha!5e0!3m2!1sen!2sin!4v1712500000000!5m2!1sen!2sin"
@@ -278,7 +296,7 @@ export function ContactContent() {
                   href="https://maps.google.com/?q=Sai+Shree+Health+Care+Mangalabag+Cuttack+Odisha"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="absolute top-3 right-3 flex items-center gap-1.5 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1.5 text-[11px] font-semibold text-ink shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10"
+                  className="absolute top-3 right-3 flex items-center gap-1.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-full px-3 py-1.5 text-[11px] font-semibold text-ink dark:text-slate-100 shadow-sm opacity-0 group-hover:opacity-100 transition-all duration-300 z-10"
                   aria-label="Open clinic location in Google Maps"
                 >
                   <MapPin className="w-3 h-3 text-azure" />
@@ -290,9 +308,9 @@ export function ContactContent() {
 
           {/* Form side */}
           <Reveal delay={0.15} direction="right">
-            <div className="bg-white rounded-[28px] border border-slate-200/70 p-8 shadow-card-sm sticky top-24">
-              <h3 className="font-display text-[26px] font-semibold text-ink mb-1">Book Appointment</h3>
-              <p className="text-slate-400 text-[13px] font-light mb-7">Fill in your details — we'll confirm your slot promptly.</p>
+            <div className="bg-white dark:bg-slate-900 rounded-[28px] border border-slate-200/70 dark:border-slate-800 p-8 shadow-card-sm sticky top-24 transition-colors duration-300">
+              <h3 className="font-display text-[26px] font-semibold text-ink dark:text-slate-100 mb-1 transition-colors duration-300">Book Appointment</h3>
+              <p className="text-slate-400 dark:text-slate-500 text-[13px] font-light mb-7 transition-colors duration-300">Fill in your details — we'll confirm your slot promptly.</p>
               <ContactForm />
             </div>
           </Reveal>

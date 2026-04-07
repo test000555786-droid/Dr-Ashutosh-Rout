@@ -64,10 +64,10 @@ export default async function BlogDetailPage({ params }: Props) {
   const related = blogs.filter((b) => b.slug !== slug).slice(0, 2);
 
   const categoryColors: Record<string, string> = {
-    Tuberculosis: "bg-blue-50 text-blue-700 border-blue-100",
-    Asthma: "bg-teal-50 text-teal-700 border-teal-100",
-    COPD: "bg-amber-50 text-amber-700 border-amber-100",
-    Pneumonia: "bg-rose-50 text-rose-700 border-rose-100",
+    Tuberculosis: "bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border-blue-100 dark:border-blue-900/50",
+    Asthma: "bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 border-teal-100 dark:border-teal-900/50",
+    COPD: "bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border-amber-100 dark:border-amber-900/50",
+    Pneumonia: "bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border-rose-100 dark:border-rose-900/50",
   };
 
   return (
@@ -92,29 +92,29 @@ export default async function BlogDetailPage({ params }: Props) {
             <span>By {doctor.name}</span>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 40" fill="none"><path d="M0 40V20C360 0 1080 0 1440 20V40H0Z" fill="#FAFAF7" /></svg>
+        <div className="absolute bottom-0 left-0 right-0 text-[#FAFAF7] dark:text-slate-950 transition-colors duration-300">
+          <svg viewBox="0 0 1440 40" fill="none"><path d="M0 40V20C360 0 1080 0 1440 20V40H0Z" fill="currentColor" /></svg>
         </div>
       </section>
 
       {/* Content */}
-      <section className="py-16 bg-[#FAFAF7]">
+      <section className="py-16 bg-[#FAFAF7] dark:bg-slate-950 transition-colors duration-300">
         <div className="max-w-[1240px] mx-auto px-6">
           <div className="grid lg:grid-cols-[1fr_280px] gap-12">
             <article className="prose prose-slate max-w-none">
               <div className="space-y-6">
                 {content.map((para, i) => (
-                  <p key={i} className="text-slate-700 text-[16px] font-light leading-[1.85]">
+                  <p key={i} className="text-slate-700 dark:text-slate-300 text-[16px] font-light leading-[1.85] transition-colors duration-300">
                     {para}
                   </p>
                 ))}
               </div>
 
-              <div className="mt-12 p-7 bg-azure/6 border border-azure/15 rounded-2xl">
-                <h3 className="font-display text-[20px] font-semibold text-ink mb-3">
+              <div className="mt-12 p-7 bg-azure/6 dark:bg-azure/10 border border-azure/15 dark:border-azure/20 rounded-2xl transition-colors duration-300">
+                <h3 className="font-display text-[20px] font-semibold text-ink dark:text-slate-100 mb-3">
                   Need a Consultation?
                 </h3>
-                <p className="text-slate-600 text-[14px] font-light leading-relaxed mb-5">
+                <p className="text-slate-600 dark:text-slate-400 text-[14px] font-light leading-relaxed mb-5">
                   If you have concerns about your respiratory health, Dr. Asutosh Rout is available for consultations at Sai Shree Health Care, Cuttack.
                 </p>
                 <a
@@ -129,25 +129,25 @@ export default async function BlogDetailPage({ params }: Props) {
 
             {/* Sidebar */}
             <aside className="space-y-6">
-              <div className="bg-white rounded-2xl border border-slate-200/70 p-6 sticky top-24">
-                <h3 className="text-[13px] font-semibold uppercase tracking-wider text-slate-400 mb-5">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 p-6 sticky top-24 transition-colors duration-300">
+                <h3 className="text-[13px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-5">
                   About the Author
                 </h3>
-                <div className="text-[14px] font-semibold text-ink mb-1">{doctor.name}</div>
-                <div className="text-[12px] text-azure mb-3">{doctor.title}</div>
-                <p className="text-[12.5px] text-slate-500 font-light leading-relaxed mb-5">{doctor.qualifications}, {doctor.institution}</p>
+                <div className="text-[14px] font-semibold text-ink dark:text-slate-100 mb-1">{doctor.name}</div>
+                <div className="text-[12px] text-azure dark:text-azure-400 mb-3">{doctor.title}</div>
+                <p className="text-[12.5px] text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-5">{doctor.qualifications}, {doctor.institution}</p>
                 <a href={`tel:${doctor.phone}`} className="flex items-center justify-center gap-2 w-full py-2.5 bg-azure text-white rounded-xl text-[13px] font-medium">
                   <Phone className="w-3.5 h-3.5" /> Book Consultation
                 </a>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200/70 p-6">
-                <h3 className="text-[13px] font-semibold uppercase tracking-wider text-slate-400 mb-5">Related Articles</h3>
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 p-6 transition-colors duration-300">
+                <h3 className="text-[13px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-5">Related Articles</h3>
                 <div className="space-y-4">
                   {related.map((r) => (
                     <Link key={r.slug} href={`/blogs/${r.slug}`} className="block group">
                       <span className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full border mb-1.5 ${categoryColors[r.category] || ""}`}>{r.category}</span>
-                      <div className="text-[13px] font-medium text-ink group-hover:text-azure transition-colors leading-snug line-clamp-2">{r.title}</div>
+                      <div className="text-[13px] font-medium text-ink dark:text-slate-100 group-hover:text-azure dark:group-hover:text-azure-400 transition-colors leading-snug line-clamp-2">{r.title}</div>
                     </Link>
                   ))}
                 </div>

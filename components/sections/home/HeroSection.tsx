@@ -453,9 +453,9 @@ export function HeroSection() {
       </div>
 
       {/* Bottom curve */}
-      <div className="absolute bottom-0 left-0 right-0">
+      <div className="absolute bottom-0 left-0 right-0 text-[#FAFAF7] dark:text-slate-950 transition-colors duration-300">
         <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 60V30C360 0 720 0 1440 30V60H0Z" fill="#FAFAF7" />
+          <path d="M0 60V30C360 0 720 0 1440 30V60H0Z" fill="currentColor" />
         </svg>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Wind, Shield, Activity, Zap, Layers, AlertCircle, CheckCircle2, Phone } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal, StaggerParent, StaggerChild } from "@/components/animations/Reveal";
@@ -49,7 +50,7 @@ export default function ServicesPage() {
       />
 
       {/* ── SERVICES GRID ── */}
-      <section className="py-24 bg-[#FAFAF7]">
+      <section className="py-24 bg-[#FAFAF7] dark:bg-slate-950 transition-colors duration-300">
         <div className="max-w-[1240px] mx-auto px-6">
 
           {/* 3-col desktop / 2-col tablet / 1-col mobile */}
@@ -82,12 +83,7 @@ export default function ServicesPage() {
                     "
                     style={{ aspectRatio: "3/4" }}
                   >
-                    {/* Invisible full-card phone link on z-30 */}
-                    <a
-                      href={`tel:${doctor.phone}`}
-                      className="absolute inset-0 z-30 rounded-[26px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure focus-visible:ring-offset-2"
-                      aria-label={`Book a consultation for ${service.title}`}
-                    />
+                    {/* Removed full-card invisible link to prevent whole card from being clickable */}
 
                     {/* ── Background image ── */}
                     <Image
@@ -156,12 +152,12 @@ export default function ServicesPage() {
                       </div>
 
                       {/* CTA — always visible, brightens on hover */}
-                      <div className="flex items-center gap-1.5 group-hover:gap-2.5 mt-3 transition-all duration-300">
+                      <Link href="/contact" className="inline-flex items-center gap-1.5 group-hover:gap-2.5 mt-3 transition-all duration-300 pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure rounded-md pr-2">
                         <Phone className="w-3 h-3 text-white/45 group-hover:text-white transition-colors duration-300" />
                         <span className="text-[11.5px] font-semibold text-white/45 group-hover:text-white transition-colors duration-300">
-                          Book Consultation
+                          Book Appointment
                         </span>
-                      </div>
+                      </Link>
                     </div>
                   </div>
                 </StaggerChild>
@@ -172,14 +168,14 @@ export default function ServicesPage() {
       </section>
 
       {/* ── HOW A CONSULTATION WORKS ── */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
         <div className="max-w-[1240px] mx-auto px-6">
           <Reveal>
             <div className="text-center mb-14">
-              <h2 className="font-display text-[clamp(26px,3vw,38px)] font-semibold text-ink mb-3">
+              <h2 className="font-display text-[clamp(26px,3vw,38px)] font-semibold text-ink dark:text-slate-100 mb-3 transition-colors duration-300">
                 How a Consultation Works
               </h2>
-              <p className="text-slate-500 text-[15px] font-light max-w-[440px] mx-auto">
+              <p className="text-slate-500 dark:text-slate-400 text-[15px] font-light max-w-[440px] mx-auto transition-colors duration-300">
                 A clear, structured process from first contact to ongoing care.
               </p>
             </div>
@@ -192,16 +188,16 @@ export default function ServicesPage() {
               { step: "04", title: "Treatment Plan", desc: "A personalised plan with clear goals, medications, and follow-up schedule." },
             ].map((step, i) => (
               <StaggerChild key={i}>
-                <div className="bg-white rounded-2xl p-6 border border-slate-200/70 relative overflow-hidden">
-                  <div className="font-display text-[64px] font-bold text-slate-100 leading-none absolute -top-2 -right-2 select-none">
+                <div className="bg-white dark:bg-slate-900/60 dark:hover:bg-slate-900/80 rounded-2xl p-6 border border-slate-200/70 dark:border-white/10 relative overflow-hidden hover:-translate-y-1 dark:hover:shadow-blue-sm transition-all duration-300">
+                  <div className="font-display text-[64px] font-bold text-slate-100 dark:text-slate-800/80 leading-none absolute -top-2 -right-2 select-none">
                     {step.step}
                   </div>
                   <div className="relative z-10">
                     <div className="w-9 h-9 rounded-xl bg-azure flex items-center justify-center mb-4">
                       <span className="text-white text-[13px] font-bold">{step.step}</span>
                     </div>
-                    <h3 className="text-[15px] font-semibold text-ink mb-2">{step.title}</h3>
-                    <p className="text-[13px] text-slate-500 font-light leading-relaxed">{step.desc}</p>
+                    <h3 className="text-[15px] font-semibold text-ink dark:text-slate-100 mb-2">{step.title}</h3>
+                    <p className="text-[13px] text-slate-500 dark:text-slate-400 font-light leading-relaxed">{step.desc}</p>
                   </div>
                 </div>
               </StaggerChild>

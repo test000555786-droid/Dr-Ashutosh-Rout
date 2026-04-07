@@ -33,11 +33,11 @@ export function Navbar() {
 
   const navBg =
     !isHome || scrolled
-      ? "bg-white/95 backdrop-blur-md border-b border-slate-200/60 shadow-card-sm"
-      : "bg-transparent";
+      ? "bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800 shadow-card-sm dark:shadow-none transition-colors duration-300"
+      : "bg-transparent transition-colors duration-300";
 
-  const textColor = !isHome || scrolled ? "text-ink" : "text-white";
-  const logoColor = !isHome || scrolled ? "text-azure" : "text-white";
+  const textColor = !isHome || scrolled ? "text-ink dark:text-slate-100" : "text-white";
+  const logoColor = !isHome || scrolled ? "text-azure dark:text-azure-400" : "text-white";
 
   return (
     <>
@@ -98,7 +98,7 @@ export function Navbar() {
                         /* Hero transparent: white + stronger weight */
                         : "text-white font-semibold"
                       : !isHome || scrolled
-                      ? `${textColor} hover:text-azure hover:bg-slate-50`
+                      ? `${textColor} hover:text-azure hover:bg-slate-50 dark:hover:bg-slate-800/50`
                       : `${textColor} hover:text-white/80`
                     }
                   `}
@@ -166,7 +166,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className={`fixed left-0 right-0 z-40 bg-white border-b border-slate-200 shadow-card-lg lg:hidden transition-all duration-150 ease-out ${scrolled ? "top-[56px]" : "top-[72px]"}`}
+            className={`fixed left-0 right-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-card-lg dark:shadow-none lg:hidden transition-all duration-150 ease-out ${scrolled ? "top-[56px]" : "top-[72px]"}`}
           >
             <div className="max-w-[1240px] mx-auto px-6 py-6 flex flex-col gap-4">
               {navLinks.map((link) => {
@@ -178,12 +178,12 @@ export function Navbar() {
                     className={`
                       relative flex items-center gap-3
                       text-[15px] font-medium py-2.5 px-3 rounded-xl
-                      border-b border-slate-100
+                      border-b border-slate-100 dark:border-slate-800/50
                       transition-all duration-200 ease-out
                       ${
                         isActive
                           ? "text-azure font-semibold bg-azure/[0.06] border-azure/15"
-                          : "text-ink hover:text-azure hover:bg-slate-50"
+                          : "text-ink dark:text-slate-200 hover:text-azure dark:hover:text-azure-400 hover:bg-slate-50 dark:hover:bg-slate-800/50"
                       }
                     `}
                   >

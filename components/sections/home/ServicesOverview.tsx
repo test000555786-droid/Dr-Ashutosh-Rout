@@ -33,21 +33,21 @@ const accentMap: Record<string, string> = {
 
 export function ServicesOverview() {
   return (
-    <section className="py-24 lg:py-32 bg-slate-50">
+    <section className="py-24 lg:py-32 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
       <div className="max-w-[1240px] mx-auto px-6">
 
         {/* ── Section header ── */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
           <Reveal>
             <SectionLabel>Services</SectionLabel>
-            <h2 className="font-display text-[clamp(30px,3.5vw,46px)] font-semibold text-ink leading-[1.1] max-w-[400px]">
+            <h2 className="font-display text-[clamp(30px,3.5vw,46px)] font-semibold text-ink dark:text-slate-100 leading-[1.1] max-w-[400px]">
               Comprehensive
               <br />
-              <em className="font-normal text-azure">Pulmonary Care</em>
+              <em className="font-normal text-azure dark:text-azure-400">Pulmonary Care</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="text-slate-500 text-[15px] font-light leading-relaxed max-w-[380px]">
+            <p className="text-slate-500 dark:text-slate-400 text-[15px] font-light leading-relaxed max-w-[380px]">
               Expert diagnosis and treatment for the full range of chest and
               respiratory conditions — delivered with precision and compassion.
             </p>
@@ -71,7 +71,7 @@ export function ServicesOverview() {
                 */}
                 <div
                   className="group relative rounded-[24px] overflow-hidden
-                    border border-white/[0.06]
+                    border border-white/[0.06] dark:border-white/10
                     shadow-[0_4px_20px_rgba(0,0,0,0.10)]
                     hover:shadow-[0_20px_56px_rgba(0,0,0,0.22)]
                     hover:-translate-y-1.5
@@ -79,12 +79,7 @@ export function ServicesOverview() {
                     cursor-pointer"
                   style={{ aspectRatio: "4/3" }}
                 >
-                  {/* Invisible full-card link on top of everything */}
-                  <Link
-                    href={`/services#${service.id}`}
-                    className="absolute inset-0 z-30 rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure focus-visible:ring-offset-2"
-                    aria-label={`Learn more about ${service.title}`}
-                  />
+                  {/* Removed full-card link to prevent whole card hover clickability */}
 
                   {/* ── Background image ── */}
                   <Image
@@ -133,12 +128,16 @@ export function ServicesOverview() {
                     </div>
 
                     {/* CTA row — always visible, arrow nudges right on hover */}
-                    <div className="flex items-center gap-1.5 mt-3 group-hover:gap-2.5 transition-all duration-300">
+                    <Link
+                      href="/contact"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 mt-3 group-hover:gap-2.5 transition-all duration-300 pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure rounded-md pr-2"
+                    >
                       <span className="text-[12px] font-semibold text-white/55 group-hover:text-white transition-colors duration-300">
-                        Learn more
+                        Book Appointment
                       </span>
                       <ArrowRight className="w-3.5 h-3.5 text-white/55 group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
-                    </div>
+                    </Link>
                   </div>
                 </div>
               </StaggerChild>
@@ -151,7 +150,7 @@ export function ServicesOverview() {
           <div className="text-center mt-12">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-slate-200 rounded-2xl text-[14px] font-medium text-ink hover:border-azure hover:text-azure transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-slate-200 dark:border-slate-800 rounded-2xl text-[14px] font-medium text-ink dark:text-slate-200 hover:border-azure dark:hover:border-azure-400 hover:text-azure dark:hover:text-azure-400 transition-all"
             >
               View All Services
               <ArrowRight className="w-4 h-4" />

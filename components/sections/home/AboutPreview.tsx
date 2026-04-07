@@ -28,7 +28,7 @@ const floatStyles = `
 
 export function AboutPreview() {
   return (
-    <section className="py-20 lg:py-32 bg-[#FAFAF7] overflow-hidden">
+    <section className="py-20 lg:py-32 bg-[#FAFAF7] dark:bg-slate-950 overflow-hidden transition-colors duration-300">
       <style>{floatStyles}</style>
 
       <div className="max-w-[1240px] mx-auto px-6">
@@ -67,7 +67,7 @@ export function AboutPreview() {
               </div>
 
               {/* ── SECONDARY IMAGE — clinic / consultation ── */}
-              <div className="absolute bottom-4 right-2 sm:right-4 lg:right-0 w-[110px] sm:w-[130px] lg:w-[150px] z-20 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.18)] border-[3px] border-[#FAFAF7]">
+              <div className="absolute bottom-4 right-2 sm:right-4 lg:right-0 w-[110px] sm:w-[130px] lg:w-[150px] z-20 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.18)] border-[3px] border-[#FAFAF7] dark:border-slate-950 transition-colors duration-300">
                 <Image
                   src="/images/DR-AR-2.png"
                   alt="Dr. Rout during consultation at Sai Shree Health Care"
@@ -83,10 +83,10 @@ export function AboutPreview() {
                 className="absolute top-[10%] left-0 sm:left-2 z-30 hidden sm:block"
                 style={{ animation: "floatAboutA 6s ease-in-out 0ms infinite" }}
               >
-                <div className="bg-white/80 backdrop-blur-xl border border-white/60 rounded-2xl px-4 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.12)]">
+                <div className="bg-white/80 dark:bg-slate-900/60 dark:hover:bg-slate-900/80 backdrop-blur-xl border border-white/60 dark:border-white/10 rounded-2xl px-4 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 dark:hover:shadow-blue-sm transition-all duration-300">
                   {/* sheen */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent rounded-2xl pointer-events-none" />
-                  <div className="font-display text-[28px] font-bold text-ink leading-none relative">
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/40 dark:from-white/5 to-transparent rounded-2xl pointer-events-none" />
+                  <div className="font-display text-[28px] font-bold text-ink dark:text-slate-100 leading-none relative">
                     10+
                   </div>
                   <div className="text-[10px] uppercase tracking-widest text-slate-400 mt-0.5 relative">
@@ -100,15 +100,15 @@ export function AboutPreview() {
                 className="absolute top-[8%] right-0 sm:right-2 z-30 hidden sm:block"
                 style={{ animation: "floatAboutB 7.5s ease-in-out 1200ms infinite" }}
               >
-                <div className="bg-white/80 backdrop-blur-xl border border-white/60 rounded-xl px-3.5 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.10)]">
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent rounded-xl pointer-events-none" />
+                <div className="bg-white/80 dark:bg-slate-900/60 dark:hover:bg-slate-900/80 backdrop-blur-xl border border-white/60 dark:border-white/10 rounded-xl px-3.5 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.10)] hover:-translate-y-1 dark:hover:shadow-blue-sm transition-all duration-300">
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/40 dark:from-white/5 to-transparent rounded-xl pointer-events-none" />
                   <div className="flex items-center gap-1.5 relative">
                     <div className="w-5 h-5 rounded-md bg-azure/10 flex items-center justify-center shrink-0">
                       <MapPin className="w-2.5 h-2.5 text-azure" />
                     </div>
                     <div>
                       <div className="text-[9px] text-slate-400 leading-none mb-0.5">Clinic</div>
-                      <div className="text-[11px] font-semibold text-ink leading-none whitespace-nowrap">
+                      <div className="text-[11px] font-semibold text-ink dark:text-slate-100 leading-none whitespace-nowrap">
                         Sai Shree Health Care
                       </div>
                     </div>
@@ -135,8 +135,8 @@ export function AboutPreview() {
 
               {/* ── MOBILE STATS STRIP (only on xs, cards hidden above sm) ── */}
               <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-4 sm:hidden z-30">
-                <div className="bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-2.5 shadow-md border border-slate-100 text-center">
-                  <div className="font-display text-[22px] font-bold text-ink leading-none">10+</div>
+                <div className="bg-white/90 dark:bg-slate-900 backdrop-blur-sm rounded-2xl px-4 py-2.5 shadow-md border border-slate-100 dark:border-slate-800 text-center">
+                  <div className="font-display text-[22px] font-bold text-ink dark:text-slate-100 leading-none">10+</div>
                   <div className="text-[9px] uppercase tracking-wider text-slate-400 mt-0.5">Yrs Exp.</div>
                 </div>
                 <div className="bg-azure text-white rounded-2xl px-4 py-2.5 shadow-md text-center">
@@ -151,21 +151,21 @@ export function AboutPreview() {
           <Reveal delay={0.15}>
             <SectionLabel>About Dr. Rout</SectionLabel>
 
-            <h2 className="font-display text-[clamp(28px,3.5vw,46px)] font-semibold text-ink leading-[1.1] mb-5">
+            <h2 className="font-display text-[clamp(28px,3.5vw,46px)] font-semibold text-ink dark:text-slate-100 leading-[1.1] mb-5 transition-colors duration-300">
               Dedicated to Your
               <br />
-              <em className="font-normal text-azure">Respiratory Wellbeing</em>
+              <em className="font-normal text-azure dark:text-azure-400">Respiratory Wellbeing</em>
             </h2>
 
-            <p className="text-slate-600 text-[16px] font-light leading-relaxed mb-6">
+            <p className="text-slate-600 dark:text-slate-300 text-[16px] font-light leading-relaxed mb-6 transition-colors duration-300">
               {doctor.bio}
             </p>
 
-            <ul className="space-y-3 mb-8">
+            <ul className="space-y-3 mb-8 transition-colors duration-300">
               {highlights.map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-teal mt-0.5 shrink-0" />
-                  <span className="text-[14.5px] text-slate-700 font-light">{item}</span>
+                  <CheckCircle2 className="w-4 h-4 text-teal dark:text-teal-400 mt-0.5 shrink-0" />
+                  <span className="text-[14.5px] text-slate-700 dark:text-slate-300 font-light">{item}</span>
                 </li>
               ))}
             </ul>

@@ -60,9 +60,9 @@ export function PageHeader({ label, title, subtitle, bgImage }: PageHeaderProps)
       </div>
 
       {/* ── Bottom wave ── */}
-      <div className="absolute bottom-0 left-0 right-0 pointer-events-none">
+      <div className="absolute bottom-0 left-0 right-0 pointer-events-none text-[#FAFAF7] dark:text-slate-950 transition-colors duration-300">
         <svg viewBox="0 0 1440 40" fill="none">
-          <path d="M0 40V20C360 0 1080 0 1440 20V40H0Z" fill="#FAFAF7" />
+          <path d="M0 40V20C360 0 1080 0 1440 20V40H0Z" fill="currentColor" />
         </svg>
       </div>
     </section>
