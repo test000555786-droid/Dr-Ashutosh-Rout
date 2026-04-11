@@ -8,9 +8,17 @@ import { CTABanner } from "@/components/sections/home/CTABanner";
 import { services, doctor } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Pulmonology Services – TB, Asthma, COPD Treatment in Cuttack & Bhubaneswar",
   description:
-    "Comprehensive pulmonary care by Dr. Asutosh Rout — specialising in Tuberculosis, Asthma, COPD, Pneumonia, Bronchiectasis and Asphyxia management.",
+    "Comprehensive chest & respiratory care — Tuberculosis, Asthma, COPD, Pneumonia, Bronchiectasis & Asphyxia treatment by Dr. Ashutosh Rout at Sai Shree Health Care, Cuttack, Odisha. Book your consultation today.",
+  alternates: {
+    canonical: "https://www.drashutoshrout.com/services",
+  },
+  openGraph: {
+    title: "Expert Pulmonology Services in Cuttack | Dr. Ashutosh Rout",
+    description: "Specialised treatment for TB, Asthma, COPD, Pneumonia, Bronchiectasis & respiratory emergencies. Evidence-based care at Sai Shree Health Care, Cuttack.",
+    url: "https://www.drashutoshrout.com/services",
+  },
 };
 
 /* ── Icon map ── */
@@ -40,8 +48,36 @@ const checkMap: Record<string, string> = {
 };
 
 export default function ServicesPage() {
+  /* ── MedicalCondition JSON-LD Structured Data ── */
+  const medicalConditionsSchema = {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    name: "Pulmonology Services – Dr. Ashutosh Rout",
+    url: "https://www.drashutoshrout.com/services",
+    description:
+      "Comprehensive chest & respiratory care — Tuberculosis, Asthma, COPD, Pneumonia, Bronchiectasis & Asphyxia treatment by Dr. Ashutosh Rout at Sai Shree Health Care, Cuttack.",
+    mainEntity: services.map((service) => ({
+      "@type": "MedicalCondition",
+      name: service.title,
+      description: service.desc,
+      possibleTreatment: service.details.map((detail) => ({
+        "@type": "MedicalTherapy",
+        name: detail,
+      })),
+      associatedAnatomy: {
+        "@type": "AnatomicalStructure",
+        name: "Lungs and Respiratory System",
+      },
+    })),
+  };
+
   return (
     <>
+      {/* MedicalCondition JSON-LD */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalConditionsSchema) }}
+      />
       <PageHeader
         label="Our Services"
         title={<>Comprehensive <em className="font-normal italic">Pulmonary Care</em></>}
@@ -89,7 +125,7 @@ export default function ServicesPage() {
                     {/* ── Background image ── */}
                     <Image
                       src={img}
-                      alt={service.title}
+                      alt={`${service.title} treatment by Dr. Ashutosh Rout — Pulmonologist in Cuttack, Odisha`}
                       fill
                       className="
                         object-cover object-center

@@ -5,8 +5,17 @@ import { CTABanner } from "@/components/sections/home/CTABanner";
 import { ContactContent } from "./ContactContent";
 
 export const metadata: Metadata = {
-  title: "Contact & Appointments",
-  description: "Book an appointment with Dr. Asutosh Rout at Sai Shree Health Care. Call +91 7008512773 or visit Ring Road, Mangalabag, Cuttack.",
+  title: "Book Appointment – Dr. Ashutosh Rout | Sai Shree Health Care, Cuttack",
+  description:
+    "Book your appointment with Dr. Ashutosh Rout — best pulmonologist in Cuttack. Call +91 7008512773 or visit Sai Shree Health Care, Mangalabag, Cuttack. Walk-in Mon–Sat 9 AM–7 PM. Expert TB, Asthma & COPD treatment.",
+  alternates: {
+    canonical: "https://www.drashutoshrout.com/contact",
+  },
+  openGraph: {
+    title: "Book Appointment – Dr. Ashutosh Rout | Pulmonologist in Cuttack",
+    description: "Contact Sai Shree Health Care, Mangalabag, Cuttack. Call +91 7008512773 for TB, Asthma, COPD & Pneumonia consultations.",
+    url: "https://www.drashutoshrout.com/contact",
+  },
 };
 
 export default function ContactPage() {

@@ -18,8 +18,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const blog = blogs.find((b) => b.slug === slug);
   if (!blog) return {};
   return {
-    title: blog.title,
-    description: blog.excerpt,
+    title: `${blog.title} | Dr. Ashutosh Rout – Pulmonologist in Cuttack`,
+    description: `${blog.excerpt} Expert guidance by Dr. Ashutosh Rout, MBBS, MD — leading pulmonologist in Cuttack, Odisha.`,
+    alternates: {
+      canonical: `https://www.drashutoshrout.com/blogs/${slug}`,
+    },
+    openGraph: {
+      title: blog.title,
+      description: blog.excerpt,
+      type: "article",
+      url: `https://www.drashutoshrout.com/blogs/${slug}`,
+      publishedTime: blog.date,
+      authors: [doctor.name],
+      section: blog.category,
+    },
+    keywords: [
+      blog.category.toLowerCase(),
+      `${blog.category.toLowerCase()} treatment Cuttack`,
+      `${blog.category.toLowerCase()} specialist Odisha`,
+      "pulmonologist Cuttack",
+      "Dr Ashutosh Rout",
+      "chest specialist Bhubaneswar",
+    ],
   };
 }
 
@@ -70,8 +90,46 @@ export default async function BlogDetailPage({ params }: Props) {
     Pneumonia: "bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border-rose-100 dark:border-rose-900/50",
   };
 
+  /* ── Article JSON-LD Structured Data ── */
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    headline: blog.title,
+    description: blog.excerpt,
+    datePublished: blog.date,
+    dateModified: blog.date,
+    author: {
+      "@type": "Person",
+      name: doctor.name,
+      url: "https://www.drashutoshrout.com/about",
+      jobTitle: "Pulmonologist & T.B. Chest Specialist",
+      worksFor: {
+        "@type": "MedicalBusiness",
+        name: "Sai Shree Health Care",
+      },
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Sai Shree Health Care",
+      url: "https://www.drashutoshrout.com",
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://www.drashutoshrout.com/blogs/${slug}`,
+    },
+    about: {
+      "@type": "MedicalCondition",
+      name: blog.category,
+    },
+  };
+
   return (
     <>
+      {/* Article JSON-LD */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       {/* Header */}
       <section className="pt-32 pb-16 bg-ink relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0B1C2C] via-[#0F2D4A] to-[#0B1C2C]" />

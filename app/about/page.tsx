@@ -8,9 +8,17 @@ import { CTABanner } from "@/components/sections/home/CTABanner";
 import { doctor, services } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "About Dr. Asutosh Rout",
+  title: "About Dr. Ashutosh Rout – Best Chest & TB Specialist in Cuttack, Odisha",
   description:
-    "Learn about Dr. Asutosh Rout — MBBS, MD (Pulmonary Medicine), T.B. Chest & Asthma Specialist at Sai Shree Health Care, Cuttack.",
+    "Learn about Dr. Ashutosh Rout — MBBS, MD (Pulmonary Medicine), T.B. Chest & Asthma Specialist with 10+ years experience. Trusted by 5,000+ patients at Sai Shree Health Care, Cuttack. Expert in TB, Asthma, COPD & Pneumonia treatment.",
+  alternates: {
+    canonical: "https://www.drashutoshrout.com/about",
+  },
+  openGraph: {
+    title: "About Dr. Ashutosh Rout – Leading Pulmonologist in Cuttack, Odisha",
+    description: "MBBS, MD (Pulmonary Medicine) from SCB Medical College. 10+ years of expertise in Tuberculosis, Asthma, COPD & respiratory care at Sai Shree Health Care, Cuttack.",
+    url: "https://www.drashutoshrout.com/about",
+  },
 };
 
 const qualifications = [
@@ -60,7 +68,7 @@ export default function AboutPage() {
                 <div className="rounded-[32px] overflow-hidden aspect-[4/5]">
                   <Image
                     src="/images/DR-AR-about.png"
-                    alt="Dr. Asutosh Rout"
+                    alt="Dr. Ashutosh Rout — MBBS MD Pulmonologist and Chest Specialist at Sai Shree Health Care, Cuttack, Odisha"
                     fill
                     className="object-cover object-top"
                     sizes="(max-width: 768px) 100vw, 540px"

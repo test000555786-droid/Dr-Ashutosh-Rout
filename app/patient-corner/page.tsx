@@ -7,9 +7,17 @@ import { CTABanner } from "@/components/sections/home/CTABanner";
 import { faqs, doctor, services } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Patient Corner",
+  title: "Patient Guide – FAQs, Guidelines & Clinic Info | Dr. Ashutosh Rout, Cuttack",
   description:
-    "FAQs, patient guidelines, and useful information for patients of Dr. Asutosh Rout at Sai Shree Health Care, Cuttack.",
+    "Everything you need before visiting Dr. Ashutosh Rout — FAQs about TB, Asthma & COPD, patient guidelines, clinic hours, and conditions treated. Sai Shree Health Care, Mangalabag, Cuttack.",
+  alternates: {
+    canonical: "https://www.drashutoshrout.com/patient-corner",
+  },
+  openGraph: {
+    title: "Patient Corner – FAQs & Guidelines | Sai Shree Health Care, Cuttack",
+    description: "Find answers to common questions about pulmonology consultations, clinic hours, and treatment at Sai Shree Health Care, Cuttack.",
+    url: "https://www.drashutoshrout.com/patient-corner",
+  },
 };
 
 const guidelines = [
@@ -20,8 +28,27 @@ const guidelines = [
 ];
 
 export default function PatientCornerPage() {
+  /* ── FAQPage JSON-LD Structured Data ── */
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.a,
+      },
+    })),
+  };
+
   return (
     <>
+      {/* FAQPage JSON-LD */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <PageHeader
         label="Patient Corner"
         title={<>Everything You <em className="font-normal italic">Need to Know</em></>}

@@ -8,8 +8,20 @@ import { BlogPreview } from "@/components/sections/home/BlogPreview";
 import { CTABanner } from "@/components/sections/home/CTABanner";
 
 export const metadata: Metadata = {
-  title: "Dr. Asutosh Rout | T.B. Chest & Asthma Specialist | Cuttack",
-  description: "Expert pulmonary care by Dr. Asutosh Rout — MBBS, MD. Specialising in TB, Asthma, COPD, Pneumonia & Bronchiectasis at Sai Shree Health Care, Cuttack.",
+  title:
+    "Best Pulmonologist in Cuttack & Bhubaneswar | Dr. Ashutosh Rout – TB, Asthma & COPD Specialist",
+  description:
+    "Consult Dr. Ashutosh Rout (MBBS, MD) — Cuttack's leading pulmonologist and chest specialist. Expert treatment for Tuberculosis, Asthma, COPD, Pneumonia & Bronchiectasis at Sai Shree Health Care. Book appointment: +91 7008512773.",
+  alternates: {
+    canonical: "https://www.drashutoshrout.com",
+  },
+  openGraph: {
+    title:
+      "Best Pulmonologist in Cuttack & Bhubaneswar | Dr. Ashutosh Rout",
+    description:
+      "Expert pulmonary care for TB, Asthma, COPD & Pneumonia. 10+ years experience, 5,000+ patients treated. Sai Shree Health Care, Cuttack, Odisha.",
+    url: "https://www.drashutoshrout.com",
+  },
 };
 
 export default function HomePage() {

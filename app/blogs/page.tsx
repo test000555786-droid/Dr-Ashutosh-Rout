@@ -7,9 +7,17 @@ import { CTABanner } from "@/components/sections/home/CTABanner";
 import { blogs } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Health Blogs & Articles",
+  title: "Health Articles on TB, Asthma & COPD | Dr. Ashutosh Rout – Pulmonologist in Cuttack",
   description:
-    "Read health tips and articles on TB, Asthma, COPD, Pneumonia and respiratory health from Dr. Asutosh Rout.",
+    "Read expert health articles on Tuberculosis, Asthma, COPD & Pneumonia by Dr. Ashutosh Rout — leading pulmonologist in Cuttack, Odisha. Evidence-based guidance for better respiratory health.",
+  alternates: {
+    canonical: "https://www.drashutoshrout.com/blogs",
+  },
+  openGraph: {
+    title: "Health Articles & Respiratory Care Tips | Dr. Ashutosh Rout",
+    description: "Expert articles on TB, Asthma, COPD & Pneumonia from Cuttack's leading pulmonologist. Learn to manage respiratory conditions effectively.",
+    url: "https://www.drashutoshrout.com/blogs",
+  },
 };
 
 const categoryColors: Record<string, string> = {

@@ -73,22 +73,32 @@ export function WhyChooseUs() {
           {/* Image stack */}
           <Reveal direction="right" delay={0.2}>
             <div className="relative h-[560px]">
-              <div className="absolute top-0 right-0 w-[75%] h-[80%] rounded-[28px] overflow-hidden">
+              {/* Main doctor PNG — transparent cutout, top-right */}
+              <div className="absolute top-0 right-0 w-[75%] h-[90%]">
                 <Image
-                  src="/images/doctor-profile.webp"
-                  alt="Dr. Asutosh Rout at Sai Shree Health Care"
+                  src="/images/DR-AR-3.webp"
+                  alt="Dr. Ashutosh Rout — Trusted Pulmonologist at Sai Shree Health Care, Cuttack, Odisha"
                   fill
-                  className="object-cover object-top"
+                  className="object-contain object-top"
                   sizes="(max-width: 768px) 80vw, 380px"
+                  style={{
+                    filter: "drop-shadow(0 16px 40px rgba(197, 222, 9, 0.2)) drop-shadow(0 4px 16px rgba(0,0,0,0.35))",
+                    display: "block",
+                  }}
                 />
               </div>
-              <div className="absolute bottom-0 left-0 w-[48%] h-[46%] rounded-[20px] overflow-hidden border-4 border-ink">
+              {/* Secondary doctor PNG — transparent cutout, bottom-left overlap */}
+              <div className="absolute bottom-0 left-0 w-[48%] h-[52%]">
                 <Image
-                  src="/images/doctor-consult.webp"
-                  alt="Dr. Rout in consultation"
+                  src="/images/DR-AR-1.png"
+                  alt="Dr. Ashutosh Rout providing chest and respiratory consultation in Cuttack"
                   fill
-                  className="object-cover object-top"
+                  className="object-contain object-bottom"
                   sizes="220px"
+                  style={{
+                    filter: "drop-shadow(0 10px 25px rgba(197, 222, 9, 0.18)) drop-shadow(0 4px 12px rgba(0,0,0,0.3))",
+                    display: "block",
+                  }}
                 />
               </div>
               {/* Clinic badge */}

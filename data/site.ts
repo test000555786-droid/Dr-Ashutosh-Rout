@@ -205,6 +205,26 @@ export const faqs = [
     q: "How do I book an appointment?",
     a: "Call +91 7008512773 directly or fill in the appointment request form on this website. We will confirm your slot promptly.",
   },
+  {
+    q: "When should I see a pulmonologist?",
+    a: "You should consult a pulmonologist if you experience chronic cough, shortness of breath, recurring chest infections, wheezing, or unexplained chest pain.",
+  },
+  {
+    q: "What is the best treatment for asthma in Bhubaneswar and Cuttack?",
+    a: "Dr. Ashutosh Rout provides comprehensive, evidence-based asthma management in Cuttack, accessible to patients from Bhubaneswar as well. Treatment includes personalized inhaler therapy, trigger identification, and pulmonary function testing.",
+  },
+  {
+    q: "How long does TB treatment take?",
+    a: "Standard tuberculosis treatment generally takes 6 months, but it may take longer depending on the type and severity of the infection. Strict adherence to the medication schedule is critical.",
+  },
+  {
+    q: "Is Dr. Ashutosh Rout available for consultation in Bhubaneswar?",
+    a: "Dr. Ashutosh Rout operates primarily out of Sai Shree Health Care in Cuttack. Many patients travel from Bhubaneswar for his expert pulmonary care given the short distance.",
+  },
+  {
+    q: "What are the early symptoms of COPD?",
+    a: "Early symptoms of Chronic Obstructive Pulmonary Disease (COPD) include a persistent cough (often with mucus), shortness of breath especially during physical activity, wheezing, and chest tightness.",
+  },
 ];
 
 export const navLinks = [

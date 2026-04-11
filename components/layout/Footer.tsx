@@ -17,8 +17,7 @@ export function Footer() {
               {doctor.qualifications}
             </div>
             <p className="text-sm text-slate-400 leading-relaxed font-light mb-6">
-              Providing expert, compassionate pulmonary care to patients across
-              Odisha. Your respiratory health is our highest priority.
+              Providing expert, compassionate pulmonary care to patients in Cuttack, Bhubaneswar, and across Odisha. Your respiratory health is our highest priority.
             </p>
             <div className="space-y-3">
               <a
@@ -78,25 +77,37 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-5">
               Visit Us
             </h3>
-            <div className="space-y-4">
-              <div>
-                <div className="text-xs text-slate-500 mb-1">Clinic</div>
-                <div className="text-sm text-slate-300">{doctor.clinicName}</div>
-              </div>
-              <div>
-                <div className="text-xs text-slate-500 mb-1">Address</div>
-                <div className="text-sm text-slate-300 font-light leading-relaxed">
-                  {doctor.address}
+            <div className="space-y-6">
+              <address
+                className="space-y-4 not-italic relative"
+                itemScope
+                itemType="https://schema.org/MedicalBusiness"
+              >
+                <span className="hidden" itemProp="name">{doctor.clinicName}</span>
+                <span className="hidden" itemProp="medicalSpecialty">Pulmonology</span>
+                <span className="hidden" itemProp="telephone">{doctor.phone}</span>
+                <div>
+                  <div className="text-xs text-slate-500 mb-1">Clinic</div>
+                  <div className="text-sm text-slate-300">{doctor.clinicName}</div>
                 </div>
-              </div>
-              <div>
-                <div className="text-xs text-slate-500 mb-1">Hours</div>
-                <div className="text-sm text-slate-300 font-light">
-                  Mon – Sat: 9:00 AM – 7:00 PM
-                  <br />
-                  Sunday: By Appointment
+                <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+                  <div className="text-xs text-slate-500 mb-1">Address</div>
+                  <div className="text-sm text-slate-300 font-light leading-relaxed">
+                    <span itemProp="streetAddress">{doctor.address}</span>
+                    <span className="hidden" itemProp="addressLocality">Cuttack</span>
+                    <span className="hidden" itemProp="addressRegion">Odisha</span>
+                    <span className="hidden" itemProp="addressCountry">IN</span>
+                  </div>
                 </div>
-              </div>
+                <div>
+                  <div className="text-xs text-slate-500 mb-1">Hours</div>
+                  <div className="text-sm text-slate-300 font-light">
+                    Mon – Sat: 9:00 AM – 7:00 PM
+                    <br />
+                    Sunday: By Appointment
+                  </div>
+                </div>
+              </address>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-4 py-2.5 bg-azure rounded-lg text-sm font-medium text-white hover:bg-azure-dark transition-all"

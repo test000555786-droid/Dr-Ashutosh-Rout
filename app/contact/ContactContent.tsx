@@ -42,7 +42,7 @@ function ContactForm() {
     /* Build structured WhatsApp message */
     const fullName = [firstName.trim(), lastName.trim()].filter(Boolean).join(" ");
     const text = [
-      "Hello, I would like to book an appointment.",
+      "Hello, I would like to book an appointment with Dr. Asutosh Rout.",
       "",
       `Name: ${fullName}`,
       `Phone: ${phone.trim()}`,

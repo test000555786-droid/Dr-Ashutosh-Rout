@@ -382,7 +382,7 @@ export function HeroSection() {
 
             <Image
               src="/images/DR-AR.png"
-              alt="Dr. Asutosh Rout – T.B. Chest & Asthma Specialist"
+              alt="Dr. Ashutosh Rout — Best Pulmonologist and TB Chest Specialist in Cuttack, Odisha"
               width={440}
               height={580}
               className="relative w-full h-auto object-contain object-bottom drop-shadow-2xl dark:brightness-90 dark:contrast-105 lg:dark:brightness-100 lg:dark:contrast-100 transition-all duration-300"
