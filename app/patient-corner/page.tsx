@@ -6,6 +6,8 @@ import { Reveal, StaggerParent, StaggerChild } from "@/components/animations/Rev
 import { CTABanner } from "@/components/sections/home/CTABanner";
 import { faqs, doctor, services } from "@/data/site";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Patient Guide – FAQs, Guidelines & Clinic Info | Dr. Ashutosh Rout, Cuttack",
   description:
@@ -53,7 +55,7 @@ export default function PatientCornerPage() {
         label="Patient Corner"
         title={<>Everything You <em className="font-normal italic">Need to Know</em></>}
         subtitle="Practical guidance, FAQs, and resources to help you prepare for your visit and manage your respiratory health."
-        bgImage="/images/hero-patient.png"
+        bgImage="/images/hero-patient.webp"
       />
 
       {/* Quick info */}

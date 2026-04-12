@@ -126,6 +126,7 @@ function MagneticButton({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [isDesktop, setIsDesktop] = useState(false);
+  const rectRef = useRef<{ cx: number; cy: number } | null>(null);
 
   useEffect(() => {
     setIsDesktop(window.matchMedia("(pointer: fine)").matches);
@@ -136,12 +137,19 @@ function MagneticButton({
   const springX = useSpring(x, { stiffness: 350, damping: 22, mass: 0.5 });
   const springY = useSpring(y, { stiffness: 350, damping: 22, mass: 0.5 });
 
+  const handleMouseEnter = useCallback(() => {
+    if (!isDesktop || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    rectRef.current = {
+      cx: rect.left + rect.width / 2,
+      cy: rect.top + rect.height / 2,
+    };
+  }, [isDesktop]);
+
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!isDesktop || !ref.current) return;
-      const rect = ref.current.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
+      if (!isDesktop || !rectRef.current) return;
+      const { cx, cy } = rectRef.current;
       x.set((e.clientX - cx) * 0.28);
       y.set((e.clientY - cy) * 0.28);
     },
@@ -151,11 +159,13 @@ function MagneticButton({
   const handleMouseLeave = useCallback(() => {
     x.set(0);
     y.set(0);
+    rectRef.current = null;
   }, [x, y]);
 
   return (
     <div
       ref={ref}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="inline-block"
@@ -381,12 +391,14 @@ export function HeroSection() {
             <div className="absolute -inset-4 rounded-full bg-azure/15 blur-[50px] " />
 
             <Image
-              src="/images/DR-AR.png"
+              src="/images/DR-AR.webp"
               alt="Dr. Ashutosh Rout — Best Pulmonologist and TB Chest Specialist in Cuttack, Odisha"
               width={440}
               height={580}
               className="relative w-full h-auto object-contain object-bottom drop-shadow-2xl dark:brightness-90 dark:contrast-105 lg:dark:brightness-100 lg:dark:contrast-100 transition-all duration-300"
-              priority
+              priority={true}
+              fetchPriority="high"
+              loading="eager"
               sizes="(max-width: 640px) 90vw, (max-width: 1024px) 460px, 560px"
             />
           </motion.div>

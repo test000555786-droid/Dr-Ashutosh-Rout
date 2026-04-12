@@ -1,10 +1,32 @@
 import type { Metadata } from "next";
+import { DM_Sans, DM_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { StickyContact } from "@/components/layout/StickyContact";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 import { doctor } from "@/data/site";
+import dynamic from "next/dynamic";
+
+const DynamicStickyContact = dynamic(() => import("@/components/layout/StickyContact").then((mod) => mod.StickyContact));
+const DynamicCustomCursor = dynamic(() => import("@/components/ui/CustomCursor").then((mod) => mod.CustomCursor));
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-body",
+});
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-mono",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
+});
 
 /* ─── SEO: JSON-LD Structured Data ─── */
 const physicianSchema = {
@@ -12,7 +34,7 @@ const physicianSchema = {
   "@type": "Physician",
   name: doctor.name,
   url: "https://www.drashutoshrout.com",
-  image: "https://www.drashutoshrout.com/images/DR-AR.png",
+  image: "https://www.drashutoshrout.com/images/DR-AR.webp",
   description:
     "Dr. Ashutosh Rout is a leading Pulmonologist and T.B. Chest Specialist based at Sai Shree Health Care, Cuttack, Odisha. Expert in Tuberculosis, Asthma, COPD, Pneumonia, Bronchiectasis and respiratory emergencies.",
   telephone: doctor.phone,
@@ -97,7 +119,7 @@ const localBusinessSchema = {
   url: "https://www.drashutoshrout.com",
   telephone: doctor.phone,
   email: doctor.email,
-  image: "https://www.drashutoshrout.com/images/DR-AR.png",
+  image: "https://www.drashutoshrout.com/images/DR-AR.webp",
   description:
     "Sai Shree Health Care is a specialised pulmonology clinic in Cuttack, Odisha, led by Dr. Ashutosh Rout (MBBS, MD). Offering expert treatment for TB, Asthma, COPD, Pneumonia, Bronchiectasis and respiratory emergencies to patients from Cuttack, Bhubaneswar and across Odisha.",
   address: {
@@ -131,7 +153,7 @@ const localBusinessSchema = {
       ],
       opens: "09:00",
       closes: "19:00",
-    },
+      },
   ],
   priceRange: "₹₹",
   medicalSpecialty: "Pulmonology",
@@ -211,7 +233,7 @@ export const metadata: Metadata = {
     url: "https://www.drashutoshrout.com",
     images: [
       {
-        url: "/images/DR-AR.png",
+        url: "/images/DR-AR.webp",
         width: 440,
         height: 580,
         alt: "Dr. Ashutosh Rout — Best Pulmonologist in Cuttack and Bhubaneswar, Odisha",
@@ -224,7 +246,7 @@ export const metadata: Metadata = {
       "Dr. Ashutosh Rout | Best Pulmonologist in Cuttack & Bhubaneswar",
     description:
       "MBBS, MD (Pulmonary Medicine). Expert treatment for TB, Asthma, COPD & Pneumonia at Sai Shree Health Care, Cuttack.",
-    images: ["/images/DR-AR.png"],
+    images: ["/images/DR-AR.webp"],
   },
   robots: {
     index: true,
@@ -242,18 +264,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${dmSans.variable} ${dmMono.variable} ${playfair.variable}`}>
       <head>
-        {/* ── Font Preloads ── */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
         {/* ── Preconnect for Google Maps (Contact page) ── */}
         <link rel="dns-prefetch" href="https://www.google.com" />
         <link rel="preconnect" href="https://www.google.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://maps.googleapis.com" />
         {/* ── LCP Optimization: Preload hero image ── */}
-        <link rel="preload" href="/images/DR-AR.png" as="image" type="image/png" />
+        <link rel="preload" href="/images/DR-AR.webp" as="image" type="image/webp" fetchPriority="high" />
         {/* ── JSON-LD Structured Data ── */}
         <script
           type="application/ld+json"
@@ -272,8 +290,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         <main>{children}</main>
         <Footer />
-        <StickyContact />
-        <CustomCursor />
+        <DynamicStickyContact />
+        <DynamicCustomCursor />
       </body>
     </html>
   );

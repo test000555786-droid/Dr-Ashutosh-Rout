@@ -56,7 +56,7 @@ export function AboutPreview() {
                 {/* Halo glow behind doctor */}
                 <div className="absolute -inset-6 rounded-full bg-azure/[0.08] blur-[50px] pointer-events-none" />
                 <Image
-                  src="/images/DR-AR.png"
+                  src="/images/DR-AR.webp"
                   alt="Dr. Ashutosh Rout — Leading Pulmonary Medicine Specialist in Cuttack and Bhubaneswar, Odisha"
                   width={340}
                   height={480}
@@ -69,7 +69,7 @@ export function AboutPreview() {
               {/* ── SECONDARY IMAGE — clinic / consultation ── */}
               <div className="absolute bottom-4 right-2 sm:right-4 lg:right-0 w-[110px] sm:w-[130px] lg:w-[150px] z-20 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.18)] border-[3px] border-[#FAFAF7] dark:border-slate-950 transition-colors duration-300">
                 <Image
-                  src="/images/DR-AR-2.png"
+                  src="/images/DR-AR-2.webp"
                   alt="Dr. Ashutosh Rout consulting a patient at Sai Shree Health Care, Mangalabag, Cuttack"
                   width={150}
                   height={170}

@@ -7,6 +7,8 @@ import { Reveal, StaggerParent, StaggerChild } from "@/components/animations/Rev
 import { CTABanner } from "@/components/sections/home/CTABanner";
 import { doctor, services } from "@/data/site";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "About Dr. Ashutosh Rout – Best Chest & TB Specialist in Cuttack, Odisha",
   description:
@@ -56,7 +58,7 @@ export default function AboutPage() {
         label="About the Doctor"
         title={<>Meet <em className="font-normal italic">Dr. Asutosh Rout</em></>}
         subtitle="MBBS, MD (Pulmonary Medicine) · T.B. Chest & Asthma Specialist · Sai Shree Health Care, Cuttack"
-        bgImage="/images/hero-about.png"
+        bgImage="/images/hero-about.webp"
       />
 
       {/* Biography */}
@@ -67,7 +69,7 @@ export default function AboutPage() {
               <div className="relative">
                 <div className="rounded-[32px] overflow-hidden aspect-[4/5]">
                   <Image
-                    src="/images/DR-AR-about.png"
+                    src="/images/DR-AR-about.webp"
                     alt="Dr. Ashutosh Rout — MBBS MD Pulmonologist and Chest Specialist at Sai Shree Health Care, Cuttack, Odisha"
                     fill
                     className="object-cover object-top"

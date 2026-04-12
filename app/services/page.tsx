@@ -7,6 +7,8 @@ import { Reveal, StaggerParent, StaggerChild } from "@/components/animations/Rev
 import { CTABanner } from "@/components/sections/home/CTABanner";
 import { services, doctor } from "@/data/site";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Pulmonology Services – TB, Asthma, COPD Treatment in Cuttack & Bhubaneswar",
   description:
@@ -29,12 +31,12 @@ const iconMap: Record<string, React.ElementType> = {
 
 /* ── Image map ── */
 const imageMap: Record<string, string> = {
-  tuberculosis:   "/images/service-tuberculosis.png",
-  asthma:         "/images/service-asthma.png",
-  copd:           "/images/service-copd.png",
-  pneumonia:      "/images/service-pneumonia.png",
-  bronchiectasis: "/images/service-bronchiectasis.png",
-  asphyxia:       "/images/service-asphyxia.png",
+  tuberculosis:   "/images/service-tuberculosis.webp",
+  asthma:         "/images/service-asthma.webp",
+  copd:           "/images/service-copd.webp",
+  pneumonia:      "/images/service-pneumonia.webp",
+  bronchiectasis: "/images/service-bronchiectasis.webp",
+  asphyxia:       "/images/service-asphyxia.webp",
 };
 
 /* ── Accent/check colours ── */
@@ -82,7 +84,7 @@ export default function ServicesPage() {
         label="Our Services"
         title={<>Comprehensive <em className="font-normal italic">Pulmonary Care</em></>}
         subtitle="Expert diagnosis and treatment for the full range of chest and respiratory conditions — from common to complex."
-        bgImage="/images/hero-services.png"
+        bgImage="/images/hero-services.webp"
       />
 
       {/* ── SERVICES GRID ── */}

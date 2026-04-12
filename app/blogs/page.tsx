@@ -6,6 +6,8 @@ import { Reveal, StaggerParent, StaggerChild } from "@/components/animations/Rev
 import { CTABanner } from "@/components/sections/home/CTABanner";
 import { blogs } from "@/data/site";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Health Articles on TB, Asthma & COPD | Dr. Ashutosh Rout – Pulmonologist in Cuttack",
   description:
@@ -34,7 +36,7 @@ export default function BlogsPage() {
         label="Health Insights"
         title={<>Latest <em className="font-normal italic">Articles & Tips</em></>}
         subtitle="Evidence-based health information on chest and respiratory conditions, from Dr. Asutosh Rout."
-        bgImage="/images/hero-blogs.png"
+        bgImage="/images/hero-blogs.webp"
       />
 
       <section className="py-24 bg-[#FAFAF7] dark:bg-slate-950 transition-colors duration-300">

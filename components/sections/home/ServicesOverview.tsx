@@ -10,12 +10,12 @@ import { services } from "@/data/site";
 
 /* ── Map service id → image path ── */
 const imageMap: Record<string, string> = {
-  tuberculosis:   "/images/service-tuberculosis.png",
-  asthma:         "/images/service-asthma.png",
-  copd:           "/images/service-copd.png",
-  pneumonia:      "/images/service-pneumonia.png",
-  bronchiectasis: "/images/service-bronchiectasis.png",
-  asphyxia:       "/images/service-asphyxia.png",
+  tuberculosis:   "/images/service-tuberculosis.webp",
+  asthma:         "/images/service-asthma.webp",
+  copd:           "/images/service-copd.webp",
+  pneumonia:      "/images/service-pneumonia.webp",
+  bronchiectasis: "/images/service-bronchiectasis.webp",
+  asphyxia:       "/images/service-asphyxia.webp",
 };
 
 const iconMap: Record<string, React.ElementType> = {

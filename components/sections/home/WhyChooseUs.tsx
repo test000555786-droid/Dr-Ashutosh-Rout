@@ -90,7 +90,7 @@ export function WhyChooseUs() {
               {/* Secondary doctor PNG — transparent cutout, bottom-left overlap */}
               <div className="absolute bottom-0 left-0 w-[48%] h-[52%]">
                 <Image
-                  src="/images/DR-AR-1.png"
+                  src="/images/DR-AR-1.webp"
                   alt="Dr. Ashutosh Rout providing chest and respiratory consultation in Cuttack"
                   fill
                   className="object-contain object-bottom"

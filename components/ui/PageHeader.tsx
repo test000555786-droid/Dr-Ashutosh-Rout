@@ -2,7 +2,7 @@ interface PageHeaderProps {
   label: string;
   title: React.ReactNode;
   subtitle?: string;
-  /** Optional path to a full-width background image (e.g. "/images/hero-about.png") */
+  /** Optional path to a full-width background image (e.g. "/images/hero-about.webp") */
   bgImage?: string;
 }
 
