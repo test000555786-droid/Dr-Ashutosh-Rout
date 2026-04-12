@@ -1,6 +1,6 @@
 export const doctor = {
   name: "Dr. Asutosh Rout",
-  shortName: "Dr. A. Rout",
+  shortName: "Dr. Asutosh Rout",
   title: "T.B. Chest & Asthma Specialist",
   qualifications: "MBBS, MD (Pulmonary Medicine)",
   institution: "SCB Medical College, Cuttack",
